@@ -12,7 +12,6 @@
 <meta name="application-name" content="Sutirtha Mukherjee">
 <meta name="apple-mobile-web-app-title" content="Sutirtha Mukherjee">
 <meta name="theme-color" content="#0d1117">
-<meta name="content-key" content="teaching-movies">
 <link rel="canonical" href="https://sutirthamukherjee2004.github.io/teaching/movies/index.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sutirthamukherjee2004.github.io/teaching/movies/index.html">
@@ -47,8 +46,8 @@
 }
 </script><link rel="stylesheet" href="../../css/shared/shell.css">
 <link rel="stylesheet" href="../../css/shared/content.css">
-<link rel="stylesheet" href="../../css/shared/research-cards.css">
-<link rel="stylesheet" href="../../css/shared/research-gallery.css">
+<link rel="stylesheet" href="../../css/shared/figures.css">
+<link rel="stylesheet" href="../../css/shared/research.css">
 <link rel="stylesheet" href="../../css/shared/drawer.css">
 <link rel="stylesheet" href="../../css/shared/controls.css">
 <link rel="stylesheet" href="../../css/shared/light-theme.css">
@@ -58,11 +57,13 @@
 <link rel="stylesheet" href="../../css/shared/light-fixes.css">
 <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css">
 <link rel="modulepreload" href="../../js/main.js">
+<link rel="modulepreload" href="../../js/academics/movies.js">
 <link rel="modulepreload" href="../../js/site/drawer.js">
 <link rel="modulepreload" href="../../js/site/theme.js">
 <link rel="modulepreload" href="../../js/site/language.js">
 <link rel="modulepreload" href="../../js/site/info.js">
 <link rel="modulepreload" href="../../js/site/love.js">
+<link rel="modulepreload" href="../../js/site/figures.js">
 <link rel="modulepreload" href="../../js/site/scroll-top.js">
 <link rel="modulepreload" href="../../js/site/visitors.js">
 <link rel="modulepreload" href="../../js/core/dom.js">
@@ -162,513 +163,466 @@
 <a href="../../teaching/fluid_dyn.html">Astrophysical Fluid Dynamics</a>
 <a href="../../teaching/grav_dyn.html">Gravitational Dynamics</a>
 </nav><main id="subpage" class="site-main">
-<!-- New Image Gallery Section -->
 <div class="image-gallery-section">
-    <h1 class="image-gallery-title">Processing & p5.js Gallery</h1>
-    <h2 class="media-group-title">Static Images </h2>
-    <div id="imageGrid" class="image-grid">
+    <h1 class="image-gallery-title">Movies, Processing & p5.js Gallery</h1>
+    <h2 class="media-group-title">Animations and Movies </h2>
+    <div id="animationGrid" class="image-grid animation-grid">
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Astar on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/astar.webp" alt="Astar" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Astar">Astar</div>
-</a>
-<a class="image-highres" href="Images/Astar.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Astar">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Black Hole Merger" data-movie="WhatsApp Video 2026-07-14 at 22.26.22.mp4">
+<span class="image-container">
+<img src="thumbs/videos/black-hole-merger.webp" alt="Black Hole Merger" loading="lazy" decoding="async">
+<video data-loop="loops/black-hole-merger.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Black Hole Merger">Black Hole Merger</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Polar Fireworks on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/polar-fireworks.webp" alt="Polar Fireworks" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Polar Fireworks">Polar Fireworks</div>
-</a>
-<a class="image-highres" href="Images/Polar Fireworks.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Polar Fireworks">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Heart Fireworks on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/heart-fireworks.webp" alt="Heart Fireworks" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Heart Fireworks">Heart Fireworks</div>
-</a>
-<a class="image-highres" href="Images/Heart Fireworks.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Heart Fireworks">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Fluid Simulation" data-movie="WhatsApp Video 2026-07-14 at 22.26.22 (1).mp4">
+<span class="image-container">
+<img src="thumbs/videos/fluid-simulation.webp" alt="Fluid Simulation" loading="lazy" decoding="async">
+<video data-loop="loops/fluid-simulation.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Fluid Simulation">Fluid Simulation</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Mesh grid generator on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/mesh-grid-generator.webp" alt="Mesh grid generator" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Mesh grid generator">Mesh grid generator</div>
-</a>
-<a class="image-highres" href="Images/Mesh grid generator.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Mesh grid generator">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Perlin Noise on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/perlin-noise.webp" alt="Perlin Noise" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Perlin Noise">Perlin Noise</div>
-</a>
-<a class="image-highres" href="Images/Perlin Noise.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Perlin Noise">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Bullet Cluster Animation" data-movie="Images/1e0657_bullett_anim_sm.mp4">
+<span class="image-container">
+<img src="thumbs/videos/images-1e0657-bullett-anim-sm.webp" alt="Bullet Cluster Animation" loading="lazy" decoding="async">
+<video data-loop="loops/images-1e0657-bullett-anim-sm.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Bullet Cluster Animation">Bullet Cluster Animation</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Butterfly on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/butterfly.webp" alt="Butterfly" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Butterfly">Butterfly</div>
-</a>
-<a class="image-highres" href="Images/Butterfly.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Butterfly">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Hilbert Curve Image Processing on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/hilbert-curve-image-processing.webp" alt="Hilbert Curve Image Processing" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Hilbert Curve Image Processing">Hilbert Curve Image Processing</div>
-</a>
-<a class="image-highres" href="Images/Hilbert Curve Image Processing.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Hilbert Curve Image Processing">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Fractals" data-movie="Fractals.mp4">
+<span class="image-container">
+<img src="thumbs/videos/fractals.webp" alt="Fractals" loading="lazy" decoding="async">
+<video data-loop="loops/fractals.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Fractals">Fractals</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Hilbert Flower Curve on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/hilbert-flower-curve.webp" alt="Hilbert Flower Curve" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Hilbert Flower Curve">Hilbert Flower Curve</div>
-</a>
-<a class="image-highres" href="Images/Hilbert Flower Curve.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Hilbert Flower Curve">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Barnsley Fern Fractal on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/barnsley-fern-fractal.webp" alt="Barnsley Fern Fractal" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Barnsley Fern Fractal">Barnsley Fern Fractal</div>
-</a>
-<a class="image-highres" href="Images/Barnsley Fern Fractal.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Barnsley Fern Fractal">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Zodiacal Light Randomness Simulation" data-movie="Randomness parameter = 0.00618.mp4">
+<span class="image-container">
+<img src="thumbs/videos/randomness-parameter-0-00618.webp" alt="Zodiacal Light Randomness Simulation" loading="lazy" decoding="async">
+<video data-loop="loops/randomness-parameter-0-00618.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Zodiacal Light Randomness Simulation">Zodiacal Light Randomness Simulation</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Epicycle on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/epicycle.webp" alt="Epicycle" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Epicycle">Epicycle</div>
-</a>
-<a class="image-highres" href="Images/Epicycle.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Epicycle">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Spirograph on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/spirograph.webp" alt="Spirograph" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Spirograph">Spirograph</div>
-</a>
-<a class="image-highres" href="Images/Spirograph.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Spirograph">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="N-body Gravity Simulation" data-movie="n body grav - Made with Clipchamp (1).mp4">
+<span class="image-container">
+<img src="thumbs/videos/n-body-grav-made-with-clipchamp-1.webp" alt="N-body Gravity Simulation" loading="lazy" decoding="async">
+<video data-loop="loops/n-body-grav-made-with-clipchamp-1.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="N-body Gravity Simulation">N-body Gravity Simulation</span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Lissajous Figure on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/lissajous-figure.webp" alt="Lissajous Figure" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Lissajous Figure">Lissajous Figure</div>
-</a>
-<a class="image-highres" href="Images/Lissajous Figure.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Lissajous Figure">See higher resolution</a>
-</div>
-
-<div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Print Maze on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/print-maze.webp" alt="Print Maze" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Print Maze">Print Maze</div>
-</a>
-<a class="image-highres" href="Images/Print Maze.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Print Maze">See higher resolution</a>
+<button type="button" class="image-card-main" data-title="Variable Timestep" data-credit="Tadziu Hoffmann" data-movie="Timesteps_hoffmann/variable.mp4">
+<span class="image-container">
+<img src="thumbs/videos/timesteps-hoffmann-variable.webp" alt="Variable Timestep" loading="lazy" decoding="async">
+<video data-loop="loops/timesteps-hoffmann-variable.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Variable Timestep">Variable Timestep<small>by Tadziu Hoffmann</small></span>
+</button>
 </div>
 
 <div class="image-card">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" title="View Super Shape Generator on GitHub" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/images/super-shape-generator.webp" alt="Super Shape Generator" loading="lazy" decoding="async">
+<button type="button" class="image-card-main" data-title="Fixed Timestep" data-credit="Tadziu Hoffmann" data-movie="Timesteps_hoffmann/fixed.mp4">
+<span class="image-container">
+<img src="thumbs/videos/timesteps-hoffmann-fixed.webp" alt="Fixed Timestep" loading="lazy" decoding="async">
+<video data-loop="loops/timesteps-hoffmann-fixed.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Fixed Timestep">Fixed Timestep<small>by Tadziu Hoffmann</small></span>
+</button>
 </div>
-<div class="image-title" title="Super Shape Generator">Super Shape Generator</div>
-</a>
-<a class="image-highres" href="Images/Super Shape Generator.jpeg" target="_blank" rel="noopener noreferrer" aria-label="See higher resolution for Super Shape Generator">See higher resolution</a>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Fixed Timestep with Softening" data-credit="Tadziu Hoffmann" data-movie="Timesteps_hoffmann/soft.mp4">
+<span class="image-container">
+<img src="thumbs/videos/timesteps-hoffmann-soft.webp" alt="Fixed Timestep with Softening" loading="lazy" decoding="async">
+<video data-loop="loops/timesteps-hoffmann-soft.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Fixed Timestep with Softening">Fixed Timestep with Softening<small>by Tadziu Hoffmann</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Particle Clouds" data-credit="Lucas Valenzuela" data-movie="Softening_valenzuela/animation5.mp4">
+<span class="image-container">
+<img src="thumbs/videos/softening-valenzuela-animation5.webp" alt="Particle Clouds" loading="lazy" decoding="async">
+<video data-loop="loops/softening-valenzuela-animation5.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Particle Clouds">Particle Clouds<small>by Lucas Valenzuela</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Macro Particles, No Softening" data-credit="Lucas Valenzuela" data-movie="Softening_valenzuela/animation4.mp4">
+<span class="image-container">
+<img src="thumbs/videos/softening-valenzuela-animation4.webp" alt="Macro Particles, No Softening" loading="lazy" decoding="async">
+<video data-loop="loops/softening-valenzuela-animation4.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Macro Particles, No Softening">Macro Particles, No Softening<small>by Lucas Valenzuela</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Macro Particles, High Softening" data-credit="Lucas Valenzuela" data-movie="Softening_valenzuela/animation3.mp4">
+<span class="image-container">
+<img src="thumbs/videos/softening-valenzuela-animation3.webp" alt="Macro Particles, High Softening" loading="lazy" decoding="async">
+<video data-loop="loops/softening-valenzuela-animation3.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Macro Particles, High Softening">Macro Particles, High Softening<small>by Lucas Valenzuela</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Macro Particles, Low Softening" data-credit="Lucas Valenzuela" data-movie="Softening_valenzuela/animation2.mp4">
+<span class="image-container">
+<img src="thumbs/videos/softening-valenzuela-animation2.webp" alt="Macro Particles, Low Softening" loading="lazy" decoding="async">
+<video data-loop="loops/softening-valenzuela-animation2.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Macro Particles, Low Softening">Macro Particles, Low Softening<small>by Lucas Valenzuela</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Macro Particles, Best Softening" data-credit="Lucas Valenzuela" data-movie="Softening_valenzuela/animation.mp4">
+<span class="image-container">
+<img src="thumbs/videos/softening-valenzuela-animation.webp" alt="Macro Particles, Best Softening" loading="lazy" decoding="async">
+<video data-loop="loops/softening-valenzuela-animation.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Macro Particles, Best Softening">Macro Particles, Best Softening<small>by Lucas Valenzuela</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="SPH with Viscosity and Conductivity" data-credit="Tirso Marin" data-movie="KH_marin/SPH_295Ngb.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-marin-sph-295ngb.webp" alt="SPH with Viscosity and Conductivity" loading="lazy" decoding="async">
+<video data-loop="loops/kh-marin-sph-295ngb.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="SPH with Viscosity and Conductivity">SPH with Viscosity and Conductivity<small>by Tirso Marin</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="SPH, No Viscosity" data-credit="Tirso Marin" data-movie="KH_marin/SPH_295Ngb_no_visc.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-marin-sph-295ngb-no-visc.webp" alt="SPH, No Viscosity" loading="lazy" decoding="async">
+<video data-loop="loops/kh-marin-sph-295ngb-no-visc.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="SPH, No Viscosity">SPH, No Viscosity<small>by Tirso Marin</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="SPH, No Conductivity" data-credit="Tirso Marin" data-movie="KH_marin/SPH_295Ngb_no_conduct.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-marin-sph-295ngb-no-conduct.webp" alt="SPH, No Conductivity" loading="lazy" decoding="async">
+<video data-loop="loops/kh-marin-sph-295ngb-no-conduct.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="SPH, No Conductivity">SPH, No Conductivity<small>by Tirso Marin</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="MFM Implementation" data-credit="Tirso Marin" data-movie="KH_marin/MFM_295Ngb.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-marin-mfm-295ngb.webp" alt="MFM Implementation" loading="lazy" decoding="async">
+<video data-loop="loops/kh-marin-mfm-295ngb.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="MFM Implementation">MFM Implementation<small>by Tirso Marin</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Classic SPH" data-credit="Maja Niemeyer and Klaus Dolag" data-movie="KH_Dolag_Niemayer/classic_sph.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-dolag-niemayer-classic-sph.webp" alt="Classic SPH" loading="lazy" decoding="async">
+<video data-loop="loops/kh-dolag-niemayer-classic-sph.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Classic SPH">Classic SPH<small>by Maja Niemeyer and Klaus Dolag</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Arepo Kelvin-Helmholtz" data-credit="Maja Niemeyer and Klaus Dolag" data-movie="KH_Dolag_Niemayer/Arepo_kh.mp4">
+<span class="image-container">
+<img src="thumbs/videos/kh-dolag-niemayer-arepo-kh.webp" alt="Arepo Kelvin-Helmholtz" loading="lazy" decoding="async">
+<video data-loop="loops/kh-dolag-niemayer-arepo-kh.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Arepo Kelvin-Helmholtz">Arepo Kelvin-Helmholtz<small>by Maja Niemeyer and Klaus Dolag</small></span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Kinematically Distinct Core Movement" data-credit="Tadziu Hoffmann" data-movie="collection/kdc_movement_hoffmann.mp4">
+<span class="image-container">
+<img src="thumbs/videos/collection-kdc-movement-hoffmann.webp" alt="Kinematically Distinct Core Movement" loading="lazy" decoding="async">
+<video data-loop="loops/collection-kdc-movement-hoffmann.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
+<span class="image-title" title="Kinematically Distinct Core Movement">Kinematically Distinct Core Movement<small>by Tadziu Hoffmann</small></span>
+</button>
 </div>
 
     </div>
-    <h2 class="media-group-title">Animations and Movies </h2>
-    <div id="animationGrid" class="image-grid animation-grid">
-<div class="image-card is-animation">
-<a class="image-card-main" href="Images/1e0657_bullett_anim_sm.mov" title="Open Bullet Cluster Animation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/bullet-cluster-animation.webp" alt="Bullet Cluster Animation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Bullet Cluster Animation">Bullet Cluster Animation</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="Fractals.mp4" title="Open Fractals" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/fractals.webp" alt="Fractals" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Fractals">Fractals</div>
-</a>
+    <h2 class="media-group-title">p5.js Sketches </h2>
+    <p class="media-group-note">Every sketch runs in your browser: click one to play with it. The code is on <a href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+    <div id="imageGrid" class="image-grid">
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Astar" data-sketch="../../teaching/sketches/a-star/index.html">
+<span class="image-container">
+<img src="thumbs/images/astar.webp" alt="Astar" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-a-star.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Astar">Astar</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="WhatsApp Video 2026-07-14 at 22.26.22.mp4" title="Open Movie 1" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/movie-1.webp" alt="Movie 1" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Movie 1">Movie 1</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="WhatsApp Video 2026-07-14 at 22.26.22 (1).mp4" title="Open Movie 2" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/movie-2.webp" alt="Movie 2" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Movie 2">Movie 2</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Polar Fireworks" data-sketch="../../teaching/sketches/polar-fireworks/index.html">
+<span class="image-container">
+<img src="thumbs/images/polar-fireworks.webp" alt="Polar Fireworks" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-polar-fireworks.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Polar Fireworks">Polar Fireworks</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="Randomness parameter = 0.00618.mp4" title="Open Zodiacal Light Randomness Simulation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/zodiacal-light.webp" alt="Zodiacal Light Randomness Simulation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Zodiacal Light Randomness Simulation">Zodiacal Light Randomness Simulation</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="n body grav - Made with Clipchamp (1).mp4" title="Open N-body Gravity Simulation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/zodiacal-light.webp" alt="N-body Gravity Simulation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="N-body Gravity Simulation">N-body Gravity Simulation</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Heart Fireworks" data-sketch="../../teaching/sketches/heart-fireworks/index.html">
+<span class="image-container">
+<img src="thumbs/images/heart-fireworks.webp" alt="Heart Fireworks" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-heart-fireworks.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Heart Fireworks">Heart Fireworks</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="Timesteps_hoffmann/variable.mp4" title="Open Variable Timestep" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/timesteps.webp" alt="Variable Timestep" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Variable Timestep">Variable Timestep</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="Timesteps_hoffmann/fixed.mp4" title="Open Fixed Timestep" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/timesteps.webp" alt="Fixed Timestep" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Fixed Timestep">Fixed Timestep</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Mesh grid generator" data-sketch="../../teaching/sketches/maze/index.html">
+<span class="image-container">
+<img src="thumbs/images/mesh-grid-generator.webp" alt="Mesh grid generator" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-maze.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Mesh grid generator">Mesh grid generator</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="Timesteps_hoffmann/soft.mp4" title="Open Fixed Timestep with Softening" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/timesteps.webp" alt="Fixed Timestep with Softening" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Fixed Timestep with Softening">Fixed Timestep with Softening</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="Softening_valenzuela/animation5.mp4" title="Open Particle Clouds" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/softening.webp" alt="Particle Clouds" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Particle Clouds">Particle Clouds</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Perlin Noise" data-sketch="../../teaching/sketches/perlin-noise-loop/index.html">
+<span class="image-container">
+<img src="thumbs/images/perlin-noise.webp" alt="Perlin Noise" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-perlin-noise-loop.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Perlin Noise">Perlin Noise</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="Softening_valenzuela/animation4.mp4" title="Open Macro Particles, No Softening" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/softening.webp" alt="Macro Particles, No Softening" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Macro Particles, No Softening">Macro Particles, No Softening</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="Softening_valenzuela/animation3.mp4" title="Open Macro Particles, High Softening" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/softening.webp" alt="Macro Particles, High Softening" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Macro Particles, High Softening">Macro Particles, High Softening</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Butterfly" data-sketch="../../teaching/sketches/butterfly/index.html">
+<span class="image-container">
+<img src="thumbs/images/butterfly.webp" alt="Butterfly" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-butterfly.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Butterfly">Butterfly</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="Softening_valenzuela/animation2.mp4" title="Open Macro Particles, Low Softening" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/softening.webp" alt="Macro Particles, Low Softening" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Macro Particles, Low Softening">Macro Particles, Low Softening</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="Softening_valenzuela/animation.mp4" title="Open Macro Particles, Best Softening" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/softening.webp" alt="Macro Particles, Best Softening" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Macro Particles, Best Softening">Macro Particles, Best Softening</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Hilbert Curve Image Processing" data-picture="Images/Hilbert Curve Image Processing.jpeg">
+<span class="image-container">
+<img src="thumbs/images/hilbert-curve-image-processing.webp" alt="Hilbert Curve Image Processing" loading="lazy" decoding="async">
+</span>
+<span class="image-title" title="Hilbert Curve Image Processing">Hilbert Curve Image Processing</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_marin/SPH_295Ngb.mp4" title="Open SPH with Viscosity and Conductivity" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-advanced-sph.webp" alt="SPH with Viscosity and Conductivity" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="SPH with Viscosity and Conductivity">SPH with Viscosity and Conductivity</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_marin/SPH_295Ngb_no_visc.mp4" title="Open SPH, No Viscosity" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-advanced-sph.webp" alt="SPH, No Viscosity" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="SPH, No Viscosity">SPH, No Viscosity</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Hilbert Flower Curve" data-sketch="../../teaching/sketches/hilbert-flower/index.html">
+<span class="image-container">
+<img src="thumbs/images/hilbert-flower-curve.webp" alt="Hilbert Flower Curve" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-hilbert-flower.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Hilbert Flower Curve">Hilbert Flower Curve</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_marin/SPH_295Ngb_no_conduct.mp4" title="Open SPH, No Conductivity" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-advanced-sph.webp" alt="SPH, No Conductivity" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="SPH, No Conductivity">SPH, No Conductivity</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_marin/MFM_295Ngb.mp4" title="Open MFM Implementation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-advanced-sph.webp" alt="MFM Implementation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="MFM Implementation">MFM Implementation</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Barnsley Fern Fractal" data-sketch="../../teaching/sketches/barnsley-fern/index.html">
+<span class="image-container">
+<img src="thumbs/images/barnsley-fern-fractal.webp" alt="Barnsley Fern Fractal" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-barnsley-fern.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Barnsley Fern Fractal">Barnsley Fern Fractal</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_Dolag_Niemayer/classic_sph.mp4" title="Open Classic SPH" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-classic-arepo.webp" alt="Classic SPH" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Classic SPH">Classic SPH</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="KH_Dolag_Niemayer/Arepo_kh.mp4" title="Open Arepo Kelvin-Helmholtz" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kh-classic-arepo.webp" alt="Arepo Kelvin-Helmholtz" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Arepo Kelvin-Helmholtz">Arepo Kelvin-Helmholtz</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Epicycle" data-sketch="../../teaching/sketches/epicycle/index.html">
+<span class="image-container">
+<img src="thumbs/images/epicycle.webp" alt="Epicycle" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-epicycle.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Epicycle">Epicycle</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/velocityfield_magneticum_seidel.mp4" title="Open Magneticum Velocity Field" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/velocity-fields.webp" alt="Magneticum Velocity Field" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Magneticum Velocity Field">Magneticum Velocity Field</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/zoom-in_merger_schlachtberger.mp4" title="Open Frog-In Zoom Simulation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/zoom-in-compass.webp" alt="Frog-In Zoom Simulation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Frog-In Zoom Simulation">Frog-In Zoom Simulation</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Spirograph" data-sketch="../../teaching/sketches/spirograph/index.html">
+<span class="image-container">
+<img src="thumbs/images/spirograph.webp" alt="Spirograph" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-spirograph.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Spirograph">Spirograph</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/magneticum_dolag.mp4" title="Open Magneticum Cluster Evolution" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/magneticum.webp" alt="Magneticum Cluster Evolution" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Magneticum Cluster Evolution">Magneticum Cluster Evolution</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/simulated_box_remus_web.mp4" title="Open Cosmic Web Simulation" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/cosmic-web.webp" alt="Cosmic Web Simulation" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Cosmic Web Simulation">Cosmic Web Simulation</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Lissajous Figure" data-sketch="../../teaching/sketches/lissajous/index.html">
+<span class="image-container">
+<img src="thumbs/images/lissajous-figure.webp" alt="Lissajous Figure" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-lissajous.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Lissajous Figure">Lissajous Figure</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/simulated_box_remus_download.mp4" title="Open Cosmic Web High-Quality MP4" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/cosmic-web.webp" alt="Cosmic Web High-Quality MP4" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Cosmic Web High-Quality MP4">Cosmic Web High-Quality MP4</div>
-</a>
-</div>
-
-<div class="image-card is-animation">
-<a class="image-card-main" href="https://github.com/SutirthaMukherjee2004/Smukh/releases/download/media/simulated_box_remus.mpg" title="Open Cosmic Web Full Original" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/cosmic-web.webp" alt="Cosmic Web Full Original" loading="lazy" decoding="async">
-</div>
-<div class="image-title" title="Cosmic Web Full Original">Cosmic Web Full Original</div>
-</a>
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Print Maze" data-sketch="../../teaching/sketches/print-maze/index.html">
+<span class="image-container">
+<img src="thumbs/images/print-maze.webp" alt="Print Maze" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-print-maze.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Print Maze">Print Maze</span>
+</button>
 </div>
 
-<div class="image-card is-animation">
-<a class="image-card-main" href="collection/kdc_movement_hoffmann.mp4" title="Open Kinematically Distinct Core Movement" target="_blank" rel="noopener noreferrer">
-<div class="image-container">
-<img src="thumbs/videos/kdc-rotation.webp" alt="Kinematically Distinct Core Movement" loading="lazy" decoding="async">
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Super Shape Generator" data-sketch="../../teaching/sketches/super-shape/index.html">
+<span class="image-container">
+<img src="thumbs/images/super-shape-generator.webp" alt="Super Shape Generator" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-super-shape.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Super Shape Generator">Super Shape Generator</span>
+</button>
 </div>
-<div class="image-title" title="Kinematically Distinct Core Movement">Kinematically Distinct Core Movement</div>
-</a>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Flowing Terrain" data-sketch="../../teaching/sketches/fluid-terrain/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-fluid-terrain.webp" alt="Flowing Terrain" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-fluid-terrain.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Flowing Terrain">Flowing Terrain</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Wave Function Collapse" data-sketch="../../teaching/sketches/wave-function-collapse/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-wave-function-collapse.webp" alt="Wave Function Collapse" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-wave-function-collapse.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Wave Function Collapse">Wave Function Collapse</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Chaos Game" data-sketch="../../teaching/sketches/chaos-game/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-chaos-game.webp" alt="Chaos Game" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-chaos-game.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Chaos Game">Chaos Game</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Tesseract" data-sketch="../../teaching/sketches/tesseract/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-tesseract.webp" alt="Tesseract" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-tesseract.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Tesseract">Tesseract</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Rubik&#39;s Cube" data-sketch="../../teaching/sketches/rubiks-cube/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-rubiks-cube.webp" alt="Rubik&#39;s Cube" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-rubiks-cube.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Rubik&#39;s Cube">Rubik&#39;s Cube</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="3D Random Walk" data-sketch="../../teaching/sketches/random-walk-3d/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-random-walk-3d.webp" alt="3D Random Walk" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-random-walk-3d.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="3D Random Walk">3D Random Walk</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Fourier Series" data-sketch="../../teaching/sketches/fourier-series/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-fourier-series.webp" alt="Fourier Series" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-fourier-series.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Fourier Series">Fourier Series</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Sierpinski Tree" data-sketch="../../teaching/sketches/sierpinski/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-sierpinski.webp" alt="Sierpinski Tree" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-sierpinski.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Sierpinski Tree">Sierpinski Tree</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Sandpiles" data-sketch="../../teaching/sketches/sandpiles/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-sandpiles.webp" alt="Sandpiles" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-sandpiles.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Sandpiles">Sandpiles</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Colour Fireworks" data-sketch="../../teaching/sketches/colour-fireworks/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-colour-fireworks.webp" alt="Colour Fireworks" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-colour-fireworks.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Colour Fireworks">Colour Fireworks</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Fractal Tree" data-sketch="../../teaching/sketches/fractal-tree/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-fractal-tree.webp" alt="Fractal Tree" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-fractal-tree.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Fractal Tree">Fractal Tree</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Circle in Perlin Noise" data-sketch="../../teaching/sketches/noise-circle/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-noise-circle.webp" alt="Circle in Perlin Noise" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-noise-circle.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Circle in Perlin Noise">Circle in Perlin Noise</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Super Ellipse" data-sketch="../../teaching/sketches/super-ellipse/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-super-ellipse.webp" alt="Super Ellipse" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-super-ellipse.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Super Ellipse">Super Ellipse</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="Prime Spiral" data-sketch="../../teaching/sketches/prime-spiral/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-prime-spiral.webp" alt="Prime Spiral" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-prime-spiral.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="Prime Spiral">Prime Spiral</span>
+</button>
+</div>
+
+<div class="image-card">
+<button type="button" class="image-card-main" data-title="2D Random Walk" data-sketch="../../teaching/sketches/random-walk-2d/index.html">
+<span class="image-container">
+<img src="thumbs/images/sketch-random-walk-2d.webp" alt="2D Random Walk" loading="lazy" decoding="async">
+<video data-loop="loops/sketch-random-walk-2d.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video><span class="image-badge"><i class="bi bi-play-fill"></i> Run</span></span>
+<span class="image-title" title="2D Random Walk">2D Random Walk</span>
+</button>
 </div>
 
     </div>
     <p class="gallery-source-note">A main source for learning these Processing and p5.js ideas is Daniel Shiffman's <a href="https://thecodingtrain.com/" target="_blank" rel="noopener noreferrer">The Coding Train</a>.</p>
-</div>
-
-<!-- Original Movie Gallery Content -->
-<div class="movie-gallery-content">
-<h1>Movie Gallery</h1>
-<p>This is a selection of movies I have used in my lectures to illustrate basic but important concepts in gravitational dynamics and hydrodynamics.
-<br>
-You may use these movies for educational purposes as long as you give credit to the person listed for the corresponding movie.
-</p>
-
-<div class="movie-section">
-<a href="Trajectories of dust particles.png"><img src="thumbs/previews/trajectories-of-dust-particles.webp" class="minipic" alt="with softening" loading="lazy" decoding="async"></a>
-<h2>Zodiacal light N body simulation</h2>
-<ul>
-<li> <a class="col" href="Randomness parameter = 0.00618.mp4">Randomness parameter =0.00168</a></li>
-<li> <a class="col" href="n body grav - Made with Clipchamp (1).mp4">N -body simulation with different r dependance</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="soft.png"><img src="thumbs/previews/soft.webp" class="minipic" alt="with softening" loading="lazy" decoding="async"></a>
-<h2>Timesteps by Tadziu Hoffmann</h2>
-<ul>
-<li> <a class="col" href="Timesteps_hoffmann/variable.mp4">variable timestep</a></li>
-<li> <a class="col" href="Timesteps_hoffmann/fixed.mp4">fixed timestep</a></li>
-<li> <a class="col" href="Timesteps_hoffmann/soft.mp4">fixed timestep with softening</a></li>
-</ul>
-<p>(The movies use one frame per timestep.
-Where the timesteps are small, the movie appears to progress slowly.)</p>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="mov5.png"><img src="thumbs/previews/mov5.webp" class="minipic" alt="softening" loading="lazy" decoding="async"></a>
-<h2>Gravitational Softening by Lucas Valenzuela</h2>
-<ul>
-<li> <a class="col" href="Softening_valenzuela/animation5.mp4">particle clouds</a></li>
-<li> <a class="col" href="Softening_valenzuela/animation4.mp4">macro particles, no softening</a></li>
-<li> <a class="col" href="Softening_valenzuela/animation3.mp4">macro particles, high softening</a></li>
-<li> <a class="col" href="Softening_valenzuela/animation2.mp4">macro particles, low softening</a></li>
-<li> <a class="col" href="Softening_valenzuela/animation.mp4">macro particles, best softening</a></li>
-</ul>
-<div style="clear: both; margin-top: 3em"></div>
-</div>
-
-<div class="movie-section">
-<a href="viscosity2.png"><img src="thumbs/previews/viscosity2.webp" class="minipic" alt="SPH new" loading="lazy" decoding="async"></a>
-<h2>Kelvin&ndash;Helmholtz in Advanced SPH by Tirso Marin</h2>
-<ul>
-<li> <a class="col" href="KH_marin/SPH_295Ngb.mp4">SPH with viscosity and conductivity</a></li>
-<li> <a class="col" href="KH_marin/SPH_295Ngb_no_visc.mp4">SPH, no viscosity</a></li>
-<li> <a class="col" href="KH_marin/SPH_295Ngb_no_conduct.mp4">SPH, no conductivity</a></li>
-<li> <a class="col" href="KH_marin/MFM_295Ngb.mp4">MFM Implementation</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="classic_sph.png"><img src="thumbs/previews/classic-sph.webp" class="minipic" alt="Kelvin&ndash;Helmholtz Classic SPH" loading="lazy" decoding="async"></a>
-<h2>Kelvin&ndash;Helmholtz Classic SPH and Arepo by Maja Niemeyer and Klaus Dolag</h2>
-<ul>
-<li> <a class="col" href="KH_Dolag_Niemayer/classic_sph.mp4">Classic SPH</a></li>
-<li> <a class="col" href="KH_Dolag_Niemayer/Arepo_kh.mp4">Arepo</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="velocities_seidel.png"><img src="thumbs/previews/velocities-seidel.webp" class="minipic" alt="Velocity Field" loading="lazy" decoding="async"></a>
-<h2>Velocity Fields by Benjamin Seidel</h2>
-<ul>
-<li><a class="col" href="collection/velocityfield_magneticum_seidel.mp4">Magneticum Box2</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="frogin_david.png"><img src="thumbs/previews/frogin-david.webp" class="minipic" alt="Frog In" loading="lazy" decoding="async"></a>
-<h2>Zoom-In COMPASS Simulation by David Schlachtberger</h2>
-<ul>
-<li><a class="col" href="collection/zoom-in_merger_schlachtberger.mp4">Frog-In Zoom Simulation</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="magneticum.png"><img src="thumbs/previews/magneticum.webp" class="minipic" alt="Magnetcum evolution" loading="lazy" decoding="async"></a>
-<h2>Magneticum Simulations by Klaus Dolag</h2>
-<ul>
-<li><a class="col" href="collection/magneticum_dolag.mp4">Evolution of a Galaxy Cluster from Box2, see also www.magneticum.org</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="simulated_box_remus.png"><img src="thumbs/previews/simulated-box-remus.webp" class="minipic" alt="Cosmic Web simulation" loading="lazy" decoding="async"></a>
-<h2>Cosmic Web Simulation</h2>
-<ul>
-<li><a class="col" href="collection/simulated_box_remus_web.mp4">Watch compressed MP4</a></li>
-<li><a class="col" href="collection/simulated_box_remus_download.mp4">Download high-quality MP4 version</a></li>
-<li><a class="col" href="https://github.com/SutirthaMukherjee2004/Smukh/releases/download/media/simulated_box_remus.mpg" target="_blank" rel="noopener noreferrer">Download the full original 111&nbsp;MB MPEG &nearr;</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
-
-<div class="movie-section">
-<a href="kdc_rotation.png"><img src="thumbs/previews/kdc-rotation.webp" class="minipic" alt="Nutating KDC" loading="lazy" decoding="async"></a>
-<h2>Nutation of a Kinematically Distinct Core by Tadziu Hoffmann</h2>
-<ul>
-<li><a class="col" href="collection/kdc_movement_hoffmann.mp4">Movement of a KDC from a Major Merger Simulation, see Schulze et al., 2017 for more details</a></li>
-</ul>
-<div style="clear: both"></div>
-</div>
 </div>
 </main>
 </div>
@@ -749,6 +703,6 @@ Where the timesteps are small, the movie appears to progress slowly.)</p>
 <a href="../../index.html" class="home-corner" title="Back to Home" aria-label="Back to Home"><i class="bi bi-house" aria-hidden="true"></i></a>
 <script src="../../js/theme-boot.js"></script>
 <script type="module" src="../../js/main.js"></script>
-<script type="module" src="../../js/tools/editor.js"></script>
+<script type="module" src="../../js/academics/movies.js"></script>
 </body>
 </html>

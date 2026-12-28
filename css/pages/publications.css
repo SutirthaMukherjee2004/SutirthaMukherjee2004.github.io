@@ -29,24 +29,17 @@
 .pub-links .pdf-link.unavailable {color:rgba(247,251,255,.58);background:rgba(139,148,158,.16)}
 .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* The figures of a paper: a strip to scroll through, and a large view. */
 .pub-list li {scroll-margin-top:5rem}
-.pub-figures {display:flex;gap:.5rem;margin-top:.75rem;padding-bottom:.45rem;overflow-x:auto;scrollbar-width:thin}
-.pub-figures a {flex:0 0 auto;height:104px;padding:4px;background:#ffffff;border:1px solid #30363d;border-radius:4px}
-.pub-figures a:hover, .pub-figures a:focus-visible {border-color:#58a6ff;outline:0}
-.pub-figures img {display:block;width:auto;height:100%;max-width:230px;object-fit:contain}
-.figure-viewer {width:min(1200px,96vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:1px solid #30363d;border-radius:8px;background:#0d1117;color:#c9d1d9;overflow:hidden}
-.figure-viewer[open] {display:flex;flex-direction:column}
-.figure-viewer::backdrop {background:rgba(0,0,0,.8)}
-.figure-viewer img {flex:1 1 auto;min-height:0;width:100%;height:68vh;padding:12px;object-fit:contain;background:#ffffff}
-.figure-viewer p {flex:0 1 auto;margin:0;padding:.8rem 1rem;max-height:20vh;overflow-y:auto;font-size:.9em;line-height:1.5}
-.figure-viewer nav {display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-top:1px solid #30363d}
-.figure-viewer nav span {margin-right:auto;color:#9da7b3;font-size:.9em}
-.figure-viewer button {width:2.4rem;height:2.4rem;border:0;border-radius:6px;background:#30363d;color:#ffffff;cursor:pointer}
-.figure-viewer button:hover {background:#1f6feb}
-body.light-mode .pub-figures a, body.light-mode .figure-viewer {border-color:#d0d7de}
-body.light-mode .figure-viewer {background:#ffffff;color:#24292f}
-body.light-mode .figure-viewer nav {border-color:#d0d7de}
-body.light-mode .figure-viewer nav span {color:#57606a}
-body.light-mode .figure-viewer button {background:#eaeef2;color:#24292f}
-@media (max-width:600px) {.pub-figures a {height:84px}.figure-viewer img {height:54vh}}
+/* The abstract with the figures of the paper moving on beside it. */
+.pub-body {display:flow-root;margin-top:.8rem}
+.pub-body .slideshow {float:right;width:min(23rem,46%);margin:.2rem 0 .8rem 1.4rem}
+.pub-abstract {color:#c9d1d9;font-size:.92em;line-height:1.58;overflow-wrap:break-word}
+.site-main .pub-abstract p {margin:0 0 .6rem;text-align:justify;hyphens:auto}
+.pub-abstract h2 {margin:0 0 .3rem;color:#8b949e;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pub-abstract .katex {font-size:1.05em}
+/* a formula on its own line keeps clear of the figures */
+.pub-abstract .katex-display {margin:.6em 0;overflow-x:auto;overflow-y:hidden}
+body.light-mode .pub-abstract {color:#24292f}
+body.light-mode .pub-abstract h2 {color:#57606a}
+@media (max-width:760px) {.pub-body .slideshow {float:none;width:100%;max-width:30rem;margin:0 0 .9rem}}
+@media (max-width:600px) {.pub-list li {padding-left:0}.pub-list li::before {position:static;margin-right:.35rem}.site-main .pub-abstract p {text-align:left}}

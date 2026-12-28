@@ -1,0 +1,26 @@
+/* Research and the project pages: a heading, the writing, and its pictures as a collage beside it. */
+.research-list { margin-top: .4rem; }
+.research-area { position: relative; padding: 1.1rem 0 1rem; border-top: 1px solid #30363d; }
+.research-area::after { content: ""; display: block; clear: both; }
+.research-area:last-child { border-bottom: 1px solid #30363d; }
+.site-main .research-area h3 { margin: 0 0 .5rem; font-size: 1.3em; font-weight: 500; line-height: 1.3; text-align: left; }
+.research-area h3 a { color: #f0f6fc; text-decoration: none; }
+.research-area h3 a:hover { color: #58a6ff; }
+.site-main .research-area p { margin: 0 0 .6rem; font-size: .95em; line-height: 1.55; }
+.research-area .collage { --row: 66px; float: right; width: 50%; margin: .3rem 0 .6rem 1.4rem; }
+.research-area .collage.is-single { width: auto; }
+.research-area .collage.is-single a { flex: none; height: 130px; }
+.research-more { color: #58a6ff; font-size: .9em; text-decoration: none; }
+.research-banner { float: right; width: 38%; margin: .3rem 0 .6rem 1.4rem; }
+.research-banner a { display: block; border: 1px solid #30363d; }
+.research-banner img { display: block; width: 100%; }
+.research-writing { margin: 0 0 1.5rem; line-height: 1.6; }
+.research-empty { margin-top: 1rem; color: #8b949e; font-style: italic; }
+#research-detail .collage { --row: 128px; gap: 5px; }
+body.light-mode .research-area, body.light-mode .research-banner a { border-color: #d0d7de; }
+body.light-mode .research-area h3 a { color: #1f2328; }
+body.light-mode .research-area h3 a:hover, body.light-mode .research-more { color: #0969da; }
+@media (max-width: 700px) {
+  .research-area .collage, .research-banner { float: none; width: 100%; margin: .3rem 0 .8rem; }
+  #research-detail .collage { --row: 84px; }
+}

@@ -34,7 +34,7 @@ body.light-mode:not(#_):not(#_):not(#_) :is(.pub-btn, .pub-links > span).unavail
 body.light-mode:not(#_):not(#_):not(#_) :is(.pub-stat, .private-notice, .artwork-card, .artwork-info, .section, .quote, .book-item, .image-gallery-section, .image-card, .image-title, .graph-sidebar, .info-panel, .intro-text){
   color:#24292f !important; background:#ffffff !important; border-color:#d0d7de !important;
 }
-body.light-mode:not(#_):not(#_):not(#_) :is(.quote, .book-item, .image-container){ background:#f6f8fa !important; }
+body.light-mode:not(#_):not(#_):not(#_) :is(.quote, .book-item){ background:#f6f8fa !important; }
 body.light-mode:not(#_):not(#_):not(#_) :is(.image-card, .artwork-card, .section, .resource-card):hover{ border-color:#0969da !important; }
 body.light-mode:not(#_):not(#_):not(#_) :is(.resource-card, .pdf-visual){ background:#eaeef2 !important; border-color:#d0d7de !important; }
 body.light-mode:not(#_):not(#_):not(#_) .doodle-bg{ background-color:#f6f8fa !important; }

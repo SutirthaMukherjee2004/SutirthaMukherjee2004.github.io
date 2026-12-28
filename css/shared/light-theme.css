@@ -80,14 +80,11 @@ body.light-mode .rightdark,
 body.light-mode .centerpic,
 body.light-mode .centerdark,
 body.light-mode .littlepic,
-body.light-mode .rcard,
-body.light-mode .research-plots figure,
 body.light-mode .feature-card,
 body.light-mode .repo-card-compact,
 body.light-mode .timeline-card,
 body.light-mode .pub-metric,
 body.light-mode .graph-tooltip,
-body.light-mode .card-montage,
 body.light-mode .sidebar-widget,
 body.light-mode .content-card,
 body.light-mode .info-card,
@@ -103,8 +100,7 @@ body.light-mode .pub-metric { border-color:transparent !important; }
 body.light-mode .timeline-card { border-color:transparent !important; }
 body.light-mode .timeline-card:hover,
 body.light-mode .feature-card:hover,
-body.light-mode .repo-card-compact:hover,
-body.light-mode .rcard:hover {
+body.light-mode .repo-card-compact:hover {
   border-color:#0969da !important;
   box-shadow:0 10px 24px rgba(9,105,218,.12) !important;
 }

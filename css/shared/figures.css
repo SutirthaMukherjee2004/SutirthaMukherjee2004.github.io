@@ -1,0 +1,64 @@
+/* The pictures of templates/partials/_figures.html, on every page: collage, slideshow, hover and large view. */
+
+/* Rows of equal height: --r is the width of a picture over its height, --row the height a row starts from. */
+.collage { --row: 92px; display: flex; flex-wrap: wrap; gap: 4px; }
+.collage::after { content: ""; flex: 1000 1 0; height: 0; }
+.collage a {
+  position: relative; flex: var(--r) 1 calc(var(--r) * var(--row)); aspect-ratio: var(--r); min-width: 0; max-width: 100%;
+  box-sizing: border-box; padding: 2px; border: 1px solid #30363d; background: #ffffff; overflow: hidden;
+}
+.collage a.is-extra { display: none; }
+.collage a:hover, .collage a:focus-visible { border-color: #58a6ff; box-shadow: 0 0 0 1px #58a6ff; outline: 0; }
+.collage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.figure-more {
+  position: absolute; inset: 0; display: grid; place-items: center; background: rgba(13, 17, 23, .62); color: #ffffff !important;
+  font-weight: 700;
+}
+.collage .owner-edit { top: 2px; right: 2px; width: 24px; height: 24px; font-size: 11px; }
+
+.figure-zoom {
+  position: fixed; z-index: 4000; margin: 0; padding: 8px; box-sizing: content-box; border: 1px solid #58a6ff; border-radius: 6px;
+  background: #ffffff; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); pointer-events: none; visibility: hidden; opacity: 0;
+  transform: scale(.94); transition: opacity .16s ease, transform .16s ease;
+}
+.figure-zoom.is-open { visibility: visible; opacity: 1; transform: none; }
+.figure-zoom img { display: block; width: 100%; object-fit: contain; }
+.figure-zoom figcaption {
+  display: -webkit-box; margin: 6px 2px 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
+  color: #24292f; font-size: 13px; line-height: 1.4; text-align: left;
+}
+.figure-zoom figcaption[hidden] { display: none; }
+
+.slideshow { position: relative; aspect-ratio: 3 / 2; border: 1px solid #30363d; border-radius: 4px; background: #ffffff; overflow: hidden; }
+.slideshow a { position: absolute; inset: 0; display: none; padding: 8px; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s; }
+.slideshow a:is(.is-near, .is-active) { display: block; }
+.slideshow a.is-active { opacity: 1; visibility: visible; }
+.slideshow:hover, .slideshow:focus-within { border-color: #58a6ff; }
+.slideshow img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.slideshow-count {
+  position: absolute; right: 6px; bottom: 6px; padding: 2px 7px; border-radius: 9px; background: rgba(13, 17, 23, .72);
+  color: #ffffff; font-size: 11px; line-height: 1.4; pointer-events: none;
+}
+
+.figure-viewer {
+  width: min(1200px, 96vw); max-width: none; max-height: 94vh; margin: auto; padding: 0; border: 1px solid #30363d; border-radius: 8px;
+  background: #0d1117; color: #c9d1d9; overflow: hidden;
+}
+.figure-viewer[open] { display: flex; flex-direction: column; }
+.figure-viewer::backdrop { background: rgba(0, 0, 0, .8); }
+.figure-viewer img { flex: 1 1 auto; min-height: 0; width: 100%; height: 68vh; padding: 12px; object-fit: contain; background: #ffffff; }
+.figure-viewer p { flex: 0 1 auto; margin: 0; padding: .8rem 1rem; max-height: 20vh; overflow-y: auto; font-size: .9em; line-height: 1.5; }
+.figure-viewer p[hidden] { display: none; }
+.figure-viewer nav { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-top: 1px solid #30363d; }
+.figure-viewer nav span { margin-right: auto; color: #9da7b3; font-size: .9em; }
+.figure-viewer nav a { margin-right: .5rem; color: #58a6ff; font-size: .85em; text-decoration: none; }
+.figure-viewer button { width: 2.4rem; height: 2.4rem; border: 0; border-radius: 6px; background: #30363d; color: #ffffff; cursor: pointer; }
+.figure-viewer button:hover { background: #1f6feb; color: #ffffff; }
+body.light-mode :is(.collage a, .slideshow, .figure-viewer, .figure-viewer nav) { border-color: #d0d7de; }
+body.light-mode .collage a:is(:hover, :focus-visible) { border-color: #0969da; }
+body.light-mode .figure-viewer { background: #ffffff; color: #24292f; }
+body.light-mode .figure-viewer nav span { color: #57606a; }
+body.light-mode .figure-viewer nav a { color: #0969da; }
+body.light-mode .figure-viewer button:not(:hover) { background: #eaeef2; color: #24292f; }
+@media (max-width: 600px) { .collage { --row: 74px; } .figure-viewer img { height: 54vh; } }
+@media (prefers-reduced-motion: reduce) { .figure-zoom, .slideshow a { transition: none; } }

@@ -65,7 +65,6 @@
   #kp-list, #pub-list { max-height: none !important; }
   .right-sidebar { height: auto; }
 
-  .research-grid { grid-template-columns: 1fr !important; }
   .modal .modal-content { max-width: 94vw; }
   input, select, textarea { font-size: 16px; } /* smaller text makes iPhones zoom in */
 }
