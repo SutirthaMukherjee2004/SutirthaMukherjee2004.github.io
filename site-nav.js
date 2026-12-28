@@ -8,7 +8,7 @@
 (function () {
   var me = document.currentScript;
   var BASE = me ? new URL('.', me.src).href : location.href.replace(/[^/]*$/, '');
-  var SITE_PRIVATE = false; // Set to true to hide the full website behind "Access denied".
+  var SITE_PRIVATE = true; // Set to false to make the full website public again.
   var THEME_KEY = 'sutirtha-theme';
   var LANG_KEY = 'sutirtha-lang';
   var LOVE_KEY = 'sutirtha-loved-site';
