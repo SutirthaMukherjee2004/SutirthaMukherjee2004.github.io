@@ -1,0 +1,91 @@
+/* Sitewide top header lock: identical header dimensions on every page. */
+#top,
+.header{
+  padding:.65rem clamp(1rem,4vw,3.5rem) 0 !important;
+  text-align:center !important;
+  margin:0 0 1.2rem !important;
+}
+
+#top #galaxies,
+.header #galaxies{
+  display:block !important;
+  width:min(96rem,96vw) !important;
+  max-width:100% !important;
+  max-height:132px !important;
+  height:auto !important;
+  object-fit:contain !important;
+  margin:.25rem auto .35rem !important;
+  opacity:.86 !important;
+  border:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+#top h1,
+.header h1{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif !important;
+  font-size:2rem !important;
+  font-weight:300 !important;
+  line-height:1.15 !important;
+  color:#f0f6fc !important;
+  text-align:center !important;
+  margin:.15rem 0 .25rem !important;
+  letter-spacing:0 !important;
+}
+
+#top hr,
+.header .horizontal-bars,
+.header hr{
+  max-width:none !important;
+  width:100% !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+
+.header .horizontal-bars{
+  margin:.5rem 0 !important;
+}
+
+#nav,
+.topnav,
+.header .topnav{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  gap:.15rem !important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif !important;
+  font-size:1rem !important;
+  line-height:1.35 !important;
+  margin:.6rem 0 !important;
+}
+
+#nav a,
+.topnav > a,
+.topnav .dropbtn,
+.header .topnav > a,
+.header .topnav .dropbtn{
+  padding:.35rem .8rem !important;
+  font-size:1em !important;
+  line-height:1.35 !important;
+  font-weight:700 !important;
+}
+
+.topnav > a.active,
+.topnav .dropbtn.active,
+.header .topnav > a.active,
+.header .topnav .dropbtn.active,
+.header .topnav .home-active{
+  color:#f0f6fc !important;
+  font-size:1.16em !important;
+  font-weight:800 !important;
+  text-shadow:0 0 10px rgba(88,166,255,.45) !important;
+}
+
+@media (max-width:760px){
+  #top #galaxies,
+  .header #galaxies{ max-height:96px !important; }
+  #top h1,
+  .header h1{ font-size:1.65rem !important; }
+}

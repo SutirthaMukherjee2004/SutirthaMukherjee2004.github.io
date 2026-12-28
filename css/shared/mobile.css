@@ -1,0 +1,85 @@
+/* Phones and tablets. Loaded after the other layout styles on every page. */
+html { background: #0d1117; }
+html[data-theme="light"] { background: #f6f8fa; }
+@media (max-width: 1100px) {
+  /* My Academic Journey: text, graph and controls below each other instead of on top of each other. */
+  #subpage:has(#graph) { display: flex !important; flex-direction: column; gap: 1rem; height: auto !important; max-height: none !important; }
+  #subpage:has(#graph) > * { flex: 0 0 auto; }
+  #subpage .intro-text {
+    position: relative !important; inset: auto !important; order: -1; transform: none !important;
+    width: 100% !important; max-width: none !important; box-sizing: border-box; margin: 0 !important;
+  }
+  .intro-text .close-intro { top: 6px; }
+  #subpage .graph-sidebar {
+    position: static !important; width: 100% !important; max-height: none !important; box-sizing: border-box;
+  }
+  .graph-sidebar .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: .25rem .75rem; }
+  .graph-sidebar .legend h3 { grid-column: 1 / -1; }
+  #graph { overflow: hidden !important; }
+}
+
+@media (max-width: 1100px) {
+  body { overflow-x: hidden; }
+}
+
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { padding-top: 50px !important; overflow-x: hidden; }
+
+  /* One bar at the top: menu on the left, switches on the right. The menu holds every page. */
+  html::before {
+    content: ""; position: fixed; inset: 0 0 auto; z-index: 2800; height: 50px;
+    background: #0d1117; border-bottom: 1px solid #30363d;
+  }
+  html[data-theme="light"]::before { background: #ffffff; border-bottom-color: #d0d7de; }
+  .snav-toggle { top: 1px; left: 4px; }
+  .theme-toggle { top: 7px; right: 8px; left: auto; width: 36px; height: 36px; }
+  .language-toggle { top: 7px; right: 46px; left: auto; height: 36px; font-size: 13px; }
+  .site-info-toggle { top: 7px; right: 84px; left: auto; width: 36px; height: 36px; }
+  .site-love-toggle { top: 11px; right: 126px; left: auto; height: 28px; font-size: 12px; }
+  .site-info-popover { top: 58px; left: 12px; right: 12px; width: auto; }
+  .site-love-toggle::after { content: none; }
+  .snav-link { padding: .85rem 1.2rem; }
+  .snav-sublink { padding-top: .7rem; padding-bottom: .7rem; }
+  .snav-list li.open .snav-sub { max-height: 900px; }
+  body:not(#_) .topnav, .topnav ~ hr, .topnav ~ .horizontal-bars, .horizontal-bars:has(~ .topnav) { display: none !important; }
+
+  /* Tables that only arrange the page become normal blocks. */
+  table#layout, table#layout > tbody, table#layout > tbody > tr, table#layout > tbody > tr > td {
+    display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box;
+  }
+  body:has(#sublayout) #main, #main { padding-left: 14px !important; padding-right: 14px !important; box-sizing: border-box; }
+  #subpage { padding: 1rem 0 !important; overflow: visible !important; }
+  #subpage img, #page img, #page video, #page iframe { max-width: 100%; }
+  #page pre, #page .katex-display { overflow-x: auto; }
+  #page, #subpage { overflow-wrap: anywhere; }
+  body:has(#sublayout) table#sublayout tr > td#menu, body:has(#sublayout) div#menu {
+    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none;
+  }
+  #menu > * { flex: 0 0 auto !important; width: auto !important; }
+  #menu a.active { border-left: 0 !important; border-bottom: 2px solid #58a6ff !important; }
+
+  /* Home page */
+  .hub-left .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; }
+  .feature-card { min-width: 0; padding: 10px 4px !important; min-height: 0 !important; height: auto !important; aspect-ratio: auto !important; }
+  .feature-card img { max-width: 78%; height: 74px !important; object-fit: contain; }
+  .feature-card h3 { font-size: 11px !important; }
+  .main-content-wrapper { padding: .75rem 0; margin: 1rem 0; }
+  .experience-section { padding: 0; }
+  .experience-title { margin-bottom: .75rem; flex-wrap: wrap; }
+  .experience-section .footer-rule { display: none; }
+  .timeline { padding-left: 26px; padding-right: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .timeline::before { left: 7px; }
+  .timeline-dot { left: -25px; }
+  .timeline-item { margin-bottom: 1rem; }
+  .timeline-card, .timeline-card:hover { max-height: none; margin-left: 0; max-width: none; transform: none; }
+  .job-header { gap: 12px; }
+  .job-icon { width: 58px; height: 58px; margin-right: 0; justify-content: center; }
+  .description { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  #kp-list, #pub-list { max-height: none !important; }
+  .right-sidebar { height: auto; }
+
+  .research-grid { grid-template-columns: 1fr !important; }
+  .modal .modal-content { max-width: 94vw; }
+  input, select, textarea { font-size: 16px; } /* smaller text makes iPhones zoom in */
+}

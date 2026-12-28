@@ -1,0 +1,75 @@
+/* Layout structure */
+#layout,
+#sublayout {
+    height: 100%;
+    width: 100%;
+    border-spacing: 0;
+    border: none;
+    background: transparent;
+}
+
+#layout {
+    background: #0d1117;
+}
+
+#top {
+    text-align: center;
+    color: #f0f6fc;
+    height: auto;
+}
+
+#top hr {
+    background-color: #30363d;
+}
+
+#bottom {
+    text-align: center;
+    color: #8b949e;
+    padding-bottom: 0.5em;
+    height: auto;
+}
+
+#bottom hr {
+    background-color: #30363d;
+}
+
+#main {
+    height: 100%;
+    vertical-align: top;
+    padding: 1em;
+    color: #c9d1d9;
+}
+
+#page {
+    height: 100%;
+    max-width: 55em;
+    margin: auto;
+}
+
+
+
+#menu {
+    border-right: 2px solid #30363d;
+    width: auto;
+    height: 100%;
+    vertical-align: top;
+    padding-right: 1em;
+    background: #161b22;
+}
+
+#subpage {
+    padding-left: 1em;
+    width: 100%;
+    vertical-align: top;
+    background: transparent;
+}
+
+#galaxies {
+    margin: 1em auto;
+    width: 100%;
+    max-width: 55em;
+    display: block;
+    border-radius: 0;
+    opacity: 0.85;
+    border: none;
+}

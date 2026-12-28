@@ -1,0 +1,104 @@
+/* Card styles */
+.right {
+    width: 20em;
+    float: right;
+    clear: right;
+    margin: 0.2em 0 1em 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.rightdark {
+    width: 20em;
+    float: right;
+    margin: 0.2em 0 1em 1em;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.centerpic {
+    float: left;
+    width: 40em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.centerdark {
+    width: 20em;
+    float: none;
+    margin: 0.2em auto 0.8em auto;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.littlepic {
+    float: left;
+    width: 12em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.minipic {
+    float: right;
+    clear: right;
+    width: 10em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.textpic {
+    float: none;
+    width: 12em;
+    margin: 1em auto;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+/* Hover effects for cards */
+.right:hover,
+.centerpic:hover,
+.littlepic:hover,
+.textpic:hover,
+.rightdark:hover,
+.centerdark:hover,
+.minipic:hover {
+    transform: translateY(-3px);
+    border-color: #58a6ff;
+    background: #1c2128;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

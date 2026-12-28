@@ -1,0 +1,69 @@
+/* Feature cards grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0 3rem;
+}
+
+.feature-card {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-decoration: none;
+    border: 1px solid #30363d;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #58a6ff;
+    background: #1c2128;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.feature-card img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    filter: brightness(0.9);
+}
+
+.feature-card h3 {
+    font-size: 1.1em;
+    font-weight: 400;
+    color: #f0f6fc;
+}
+
+/* Profile section */
+.profile-section {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.profile-pic {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    object-fit: cover;
+    border: 1px solid #30363d;
+}
+
+.profile-name {
+    font-size: 2em;
+    font-weight: 300;
+    color: #f0f6fc;
+}
+
+.profile-title {
+    font-size: 1.1em;
+    color: #8b949e;
+    margin-bottom: 0.5rem;
+}

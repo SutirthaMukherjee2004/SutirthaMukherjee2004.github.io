@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-size: 15px;
+    min-height: 100vh;
+}
+
+/* Main Layout */
+.main-container {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.left-content {
+    padding: 2rem 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    container-type: inline-size;
+}
+
+/* Header Section */
+.header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+    padding: 0.2rem 0 0.45rem;
+}
+
+.header h1 {
+    font-size: 2.25em;
+    font-weight: 460;
+    color: #f0f6fc;
+    margin-bottom: 0.52rem;
+}
+
+#galaxies {
+    margin: 0.05rem auto 0.18rem;
+    width: 100%;
+    max-width: min(116em, 96vw);
+    max-height: 180px;
+    display: block;
+    object-fit: contain;
+    border-radius: 0;
+    opacity: 0.85;
+    border: none;
+}
+
+.horizontal-bars {
+    margin: 0.5rem auto;
+    width: 100%;
+    max-width: 100%;
+}
+
+.upper { margin-bottom: 2px; }
+.lower { margin-top: 2px; }
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #30363d;
+}
+
+/* Nav Bar */
+.nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 1.1em;
+    margin: 1rem 0;
+}
+
+.nav a {
+    color: #58a6ff;
+    text-decoration: none;
+    padding: 0 0.7rem;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover {
+    color: #1f6feb;
+    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
+}
+
+.nav a:not(:last-child)::after {
+    content: "·";
+    margin-left: 0.7rem;
+    color: #484f58;
+}
+
+.header .topnav {
+    font-size: 1.02em !important;
+    font-weight: 760 !important;
+    margin: 0.55rem 0 !important;
+}
+
+.header .topnav > a,
+.header .topnav .dropbtn {
+    font-weight: 760 !important;
+    padding: 0.18rem 0.52rem !important;
+}
+.header .topnav .home-active {
+    font-size: 1.28em !important;
+    font-weight: 860 !important;
+    color: #8fc5ff !important;
+    padding-inline: 0.68rem !important;
+    position: relative;
+}
+.header .topnav .home-active::after {
+    content: '';
+    position: absolute;
+    left: 0.62rem;
+    right: 0.62rem;
+    bottom: -0.15rem;
+    height: 2px;
+    background: #58a6ff;
+    opacity: 0.9;
+}

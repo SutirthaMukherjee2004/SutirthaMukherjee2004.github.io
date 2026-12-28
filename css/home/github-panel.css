@@ -1,0 +1,102 @@
+#miniGraph {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    position: relative;
+}
+
+#miniGraph:hover .graph-tooltip {
+    opacity: 1;
+}
+
+.graph-tooltip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(13, 17, 23, 0.95);
+    border: 1px solid #58a6ff;
+    padding: 0.5rem 1rem;
+    border-radius: 0;
+    color: #58a6ff;
+    font-size: 0.9em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+#github-repos-container {
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), rgba(0,0,0,0.12) calc(100% - 8px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 34px), rgba(0,0,0,0.12) calc(100% - 8px), transparent 100%);
+}
+#github-repos-container::-webkit-scrollbar {
+    display: none;
+}
+
+.repo-card-compact {
+    background: #161b22;
+    padding: 1rem;
+    border-radius: 0;
+    margin-bottom: 0.75rem;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    font-size: 0.85em;
+}
+.repo-card-compact:hover {
+    border-color: #58a6ff;
+}
+.repo-card-compact:last-child {
+    margin-bottom: 0;
+}
+.repo-card-compact a {
+    text-decoration: none;
+    color: #58a6ff;
+    font-weight: 600;
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.repo-stats-compact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #8b949e;
+}
+.repo-stats-compact span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.language-bar {
+    display: flex;
+    height: 10px;
+    border-radius: 0;
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+.lang-segment { height: 100%; }
+
+.language-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.8em;
+    color: #8b949e;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.legend-color-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+}

@@ -1,0 +1,187 @@
+body.light-mode{
+  --bg-color:#f6f8fa;
+  --primary-text:#24292f;
+  --secondary-text:#57606a;
+  --header-text:#0f172a;
+  --accent-blue:#0969da;
+  --border-color:#d0d7de;
+  --menu-bg:#ffffff;
+  --active-bg:#eaf2ff;
+  background:#f6f8fa !important;
+  background-image:none !important;
+  color:#24292f !important;
+}
+body.light-mode::after{
+  background:radial-gradient(ellipse at bottom, rgba(9,105,218,.08) 0%, transparent 68%) !important;
+}
+body.light-mode #galaxies,
+body.light-mode .feature-card img,
+body.light-mode .experience-title img{
+  filter:brightness(0) contrast(1.08) !important;
+  opacity:.88 !important;
+}
+body.light-mode #layout,
+body.light-mode #sublayout,
+body.light-mode #top,
+body.light-mode #main,
+body.light-mode #bottom,
+body.light-mode .main-container,
+body.light-mode .left-content{
+  background:#f6f8fa !important;
+  color:#24292f !important;
+}
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode .profile-name,
+body.light-mode .experience-title,
+body.light-mode .widget-title,
+body.light-mode .panel-title,
+body.light-mode .job-title,
+body.light-mode .kp-title,
+body.light-mode .cv-header h1,
+body.light-mode .section-title,
+body.light-mode .snav-title{
+  color:#0f172a !important;
+}
+body.light-mode p,
+body.light-mode li,
+body.light-mode .description,
+body.light-mode .pub-meta,
+body.light-mode .pub-authors,
+body.light-mode .kp-blurb,
+body.light-mode .repo-stats-compact,
+body.light-mode .language-legend,
+body.light-mode .duration,
+body.light-mode .profile-title,
+body.light-mode .profile-institute,
+body.light-mode .entry-details,
+body.light-mode .entry-sub-details{
+  color:#57606a !important;
+}
+body.light-mode hr,
+body.light-mode #top hr,
+body.light-mode #bottom hr,
+body.light-mode .pub-rule,
+body.light-mode .section-title::after{
+  background-color:#d0d7de !important;
+}
+body.light-mode a,
+body.light-mode a:visited,
+body.light-mode .topnav > a,
+body.light-mode .topnav .dropbtn,
+body.light-mode .pub-title,
+body.light-mode .pub-btn,
+body.light-mode .ghc-msg a{
+  color:#0969da !important;
+}
+body.light-mode a:hover,
+body.light-mode .topnav > a:hover,
+body.light-mode .topnav .dropbtn:hover,
+body.light-mode .topnav .dropdown:hover .dropbtn{
+  color:#0550ae !important;
+  text-shadow:0 0 8px rgba(9,105,218,.22) !important;
+}
+body.light-mode .pub-btn,
+body.light-mode .pub-btn:visited,
+body.light-mode .pub-links a,
+body.light-mode .pub-links a:visited,
+body.light-mode .pub-links span{
+  color:#f7fbff !important;
+  background:rgba(87,96,106,.62) !important;
+  text-shadow:none !important;
+}
+body.light-mode .pub-btn:hover,
+body.light-mode .pub-links a:hover{
+  color:#fff !important;
+  background:rgba(9,105,218,.72) !important;
+  border-color:#0969da !important;
+}
+body.light-mode .topnav .dropdown-content,
+body.light-mode .snav-drawer,
+body.light-mode .snav-head,
+body.light-mode .snav-sub,
+body.light-mode .right,
+body.light-mode .rightdark,
+body.light-mode .centerpic,
+body.light-mode .centerdark,
+body.light-mode .littlepic,
+body.light-mode .rcard,
+body.light-mode .research-plots figure,
+body.light-mode .feature-card,
+body.light-mode .repo-card-compact,
+body.light-mode .timeline-card,
+body.light-mode .pub-metric,
+body.light-mode .graph-tooltip,
+body.light-mode .card-montage,
+body.light-mode .sidebar-widget,
+body.light-mode .content-card,
+body.light-mode .info-card,
+body.light-mode .philosophy-card,
+body.light-mode .art-card{
+  background:#ffffff !important;
+  color:#24292f !important;
+  border-color:#d0d7de !important;
+}
+body.light-mode .feature-card,
+body.light-mode .sidebar-widget,
+body.light-mode .pub-metric{ border-color:transparent !important; }
+body.light-mode .timeline-card{ border-color:transparent !important; }
+body.light-mode .timeline-card:hover,
+body.light-mode .feature-card:hover,
+body.light-mode .repo-card-compact:hover,
+body.light-mode .rcard:hover{
+  border-color:#0969da !important;
+  box-shadow:0 10px 24px rgba(9,105,218,.12) !important;
+}
+body.light-mode .snav-toggle{
+  background:transparent; border-color:transparent; color:#0969da; box-shadow:none;
+}
+body.light-mode .snav-toggle:hover{
+  background:transparent; border-color:transparent; color:#0969da;
+  text-shadow:0 0 14px rgba(9,105,218,.22);
+}
+body.light-mode .snav-link,
+body.light-mode .snav-sublink{ color:#57606a; }
+body.light-mode .snav-link:hover,
+body.light-mode .snav-sublink:hover{
+  background:#eaf2ff; color:#0969da; border-left-color:#0969da;
+}
+body.light-mode .snav-overlay{ background:rgba(31,35,40,.28); }
+body.light-mode .pub-note,
+body.light-mode .pub-note .i,
+body.light-mode .pub-metric span,
+body.light-mode .pub-histo-legend,
+body.light-mode .pub-histo-year,
+body.light-mode .ghc-total,
+body.light-mode #github-calendar.ghc,
+body.light-mode .ghc-msg{
+  color:#57606a !important;
+}
+body.light-mode .pub-metric strong,
+body.light-mode .pub-venue,
+body.light-mode .pub-citations,
+body.light-mode .pub-authors .me,
+body.light-mode .ghc-total{
+  color:#24292f !important;
+}
+body.light-mode .pub-histo-axis{ background:rgba(31,35,40,.14) !important; }
+body.light-mode .pub-histo-handle{ background:#f6f8fa !important; }
+body.light-mode .pub-histo-key{ background:color-mix(in srgb, var(--key-color) 16%, transparent) !important; }
+body.light-mode .pub-histo-key::before{ box-shadow:0 0 0 1px rgba(31,35,40,.24) !important; }
+body.light-mode .kp-item,
+body.light-mode .pub-item{ border-bottom-color:#d0d7de !important; }
+body.light-mode .kp-thumb,
+body.light-mode .card-montage,
+body.light-mode .ghc-cell{
+  background:#ebedf0 !important;
+  outline-color:rgba(31,35,40,.08) !important;
+}
+body.light-mode .ghc-cell.l1{ background:#aceebb !important; }
+body.light-mode .ghc-cell.l2{ background:#4ac26b !important; }
+body.light-mode .ghc-cell.l3{ background:#2da44e !important; }
+body.light-mode .ghc-cell.l4{ background:#116329 !important; }
+body.light-mode .dropdown-content a{ color:#57606a !important; }
+body.light-mode .dropdown-content a:hover{ background:#eaf2ff !important; color:#0969da !important; }
+body.light-mode .main-content-wrapper{ background:transparent !important; }
+body.light-mode .edu-entry .cap{ color:#24292f !important; }

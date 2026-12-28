@@ -1,0 +1,97 @@
+@media (max-width: 1200px) {
+    .main-content-wrapper { grid-template-columns: 1fr; }
+    .right-sidebar { position: static; }
+}
+@media (max-width: 940px) {
+    .profile-and-intro-container {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+        padding-inline: clamp(1rem, 4vw, 2.5rem);
+        align-items: start;
+    }
+    .profile-section {
+        width: min(100%, 330px);
+    }
+    .profile-and-intro-container > .content {
+        max-width: 100%;
+    }
+}
+/* feature cards: 3 columns -> 2 -> 1, always centered with equal side margins */
+@media (max-width: 820px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 270px)); } }
+@media (max-width: 540px) { .features-grid { grid-template-columns: minmax(0, 270px); } }
+
+/* ---- Home hub: one container; slightly larger 3x3 grid | right half split into projects/publications ---- */
+.hub-container {
+    --hub-gap: clamp(1.2rem, 2.2vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, 55%) minmax(0, calc(45% - var(--hub-gap)));
+    gap: var(--hub-gap);
+    align-items: stretch;
+    margin: 2rem 0 3rem;
+    padding: 0;
+    height: clamp(560px, 52vw, 860px);
+    height: clamp(560px, calc(54cqw - var(--hub-gap)), 860px);
+    background: transparent;
+    border: 0;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+.hub-left { min-width: 0; min-height: 0; display: flex; }
+.hub-left .features-grid {
+    flex: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.25vw, 1.1rem);
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+}
+.hub-left .feature-card {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(1rem, 1.2vw, 1.35rem);
+    border-color: transparent;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+.hub-left .feature-card img { width: 72%; height: 68%; }
+.hub-left .feature-card h3 { font-size: 1.02em; line-height: 1.2; text-align: center; }
+.hub-right {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1rem, 1.6vw, 1.4rem);
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: visible;
+}
+.key-projects,
+.pub-panel {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.pub-panel {
+    overflow: visible;
+    position: relative;
+    z-index: 30;
+}
+.panel-title {
+    font-size: 1.45em;
+    font-weight: 300;
+    color: #58a6ff;
+    margin-bottom: 0.7rem;
+}
+.panel-title::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 100%;
+    margin-top: 0.38rem;
+    background: #58a6ff;
+    opacity: 0.72;
+}
