@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<style>
+body { margin: 0; min-height: 100vh; background: #0d1117; color: #8b949e; font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { padding: 12vh 1rem 0; text-align: center; }
+h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+button { margin-top: 1.5rem; padding: .7rem 1.2rem; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: progress; }
+form { max-width: 20rem; margin: 1.5rem auto 0; }
+input { box-sizing: border-box; width: 100%; padding: .7rem .8rem; border: 1px solid #30363d; border-radius: 6px; background: #161b22; color: #f0f6fc; font: inherit; }
+form button { width: 100%; margin-top: .8rem; }
+.message { min-height: 1.4em; margin: .8rem 0 0; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Log in</h1>
+<form id="unlock">
+<input type="text" name="username" value="admin" autocomplete="username" hidden>
+<input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+<button>Log in</button>
+<p class="message" role="status"></p>
+</form>
+</main>
+<script src="/js/vault/crypto.js"></script>
+<script src="/js/vault/unlock.js"></script>
+</body>
+</html>
