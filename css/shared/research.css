@@ -15,6 +15,7 @@
 .research-banner a { display: block; border: 1px solid #30363d; }
 .research-banner img { display: block; width: 100%; }
 .research-writing { margin: 0 0 1.5rem; line-height: 1.6; }
+.research-writing p { margin: 0 0 0.8rem; }
 .research-empty { margin-top: 1rem; color: #8b949e; font-style: italic; }
 #research-detail .collage { --row: 128px; gap: 5px; }
 body.light-mode .research-area, body.light-mode .research-banner a { border-color: #d0d7de; }

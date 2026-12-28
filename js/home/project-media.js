@@ -6,6 +6,13 @@ function setHighResolutionTarget(media, slide) {
   button.setAttribute('data-full', slide.getAttribute('data-full') || slide.src);
 }
 
+// Fetch only the picture on show and the one after it, however many the project has.
+function loadSlides(slides, index) {
+  [slides[index], slides[(index + 1) % slides.length]].forEach(function (slide) {
+    if (!slide.hasAttribute('src')) slide.src = slide.dataset.src;
+  });
+}
+
 function hydrateProjectSlides(media, images, title) {
   var slideshow = media && media.querySelector('.kp-slideshow');
   if (!slideshow) return [];
@@ -14,9 +21,8 @@ function hydrateProjectSlides(media, images, title) {
     images.forEach(function (item, index) {
       var img = document.createElement('img');
       img.className = 'kp-slide' + (index === 0 ? ' is-active' : '');
-      img.src = url(item.src);
+      img.dataset.src = url(item.src);
       img.alt = item.caption || (title + ' image ' + (index + 1));
-      img.loading = 'lazy';
       img.decoding = 'async';
       img.setAttribute('data-full', url(item.full || item.src));
       slideshow.appendChild(img);
@@ -29,11 +35,13 @@ function startProjectSlides(media, images, title) {
   var slides = hydrateProjectSlides(media, images, title);
   if (!slides.length || media.__slideTimer) return;
   var index = Math.max(0, slides.findIndex(function (slide) { return slide.classList.contains('is-active'); }));
+  loadSlides(slides, index);
   setHighResolutionTarget(media, slides[index]);
   if (slides.length < 2) return;
   media.__slideTimer = window.setInterval(function () {
     slides[index].classList.remove('is-active');
     index = (index + 1) % slides.length;
+    loadSlides(slides, index);
     slides[index].classList.add('is-active');
     setHighResolutionTarget(media, slides[index]);
   }, 1450);

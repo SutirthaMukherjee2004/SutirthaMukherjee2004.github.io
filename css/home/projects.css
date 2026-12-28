@@ -107,7 +107,7 @@
     justify-content: center;
     background: rgba(13, 17, 23, 0.58);
     color: #f0f6fc;
-    font-size: 1.25em;
+    font-size: 0.85em;
     font-weight: 800;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
 }
@@ -201,3 +201,5 @@
     70% { box-shadow: 0 0 0 7px rgba(63, 185, 80, 0); }
     100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
 }
+/* The enlarged picture lies over the publications below it. */
+.key-projects:has(.kp-media:hover, .kp-media:focus-within) { position: relative; z-index: 90; }
