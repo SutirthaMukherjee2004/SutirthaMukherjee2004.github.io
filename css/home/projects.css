@@ -92,8 +92,7 @@
     background: #0d1117;
     border: 1px solid rgba(88, 166, 255, 0.18);
 }
-.kp-tile img,
-.kp-slide {
+.kp-tile img, .kp-slide {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -132,12 +131,10 @@
 .kp-slide.is-active {
     opacity: 1;
 }
-.kp-media:hover .kp-static-strip,
-.kp-media:focus-within .kp-static-strip {
+.kp-media:hover .kp-static-strip, .kp-media:focus-within .kp-static-strip {
     opacity: 0;
 }
-.kp-media:hover .kp-slideshow,
-.kp-media:focus-within .kp-slideshow {
+.kp-media:hover .kp-slideshow, .kp-media:focus-within .kp-slideshow {
     position: fixed;
     opacity: 1;
     inset: auto auto auto auto;

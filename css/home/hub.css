@@ -68,8 +68,7 @@
     height: 100%;
     overflow: visible;
 }
-.key-projects,
-.pub-panel {
+.key-projects, .pub-panel {
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -95,3 +94,6 @@
     background: #58a6ff;
     opacity: 0.72;
 }
+
+/* The home page itself */
+.left-content { container-type: inline-size; font-size: 15px; }

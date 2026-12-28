@@ -1,6 +1,4 @@
 /* Phones and tablets. Loaded after the other layout styles on every page. */
-html { background: #0d1117; }
-html[data-theme="light"] { background: #f6f8fa; }
 @media (max-width: 1100px) {
   /* My Academic Journey: text, graph and controls below each other instead of on top of each other. */
   #subpage:has(#graph) { display: flex !important; flex-direction: column; gap: 1rem; height: auto !important; max-height: none !important; }
@@ -42,22 +40,10 @@ html[data-theme="light"] { background: #f6f8fa; }
   .snav-link { padding: .85rem 1.2rem; }
   .snav-sublink { padding-top: .7rem; padding-bottom: .7rem; }
   .snav-list li.open .snav-sub { max-height: 900px; }
-  body:not(#_) .topnav, .topnav ~ hr, .topnav ~ .horizontal-bars, .horizontal-bars:has(~ .topnav) { display: none !important; }
 
-  /* Tables that only arrange the page become normal blocks. */
-  table#layout, table#layout > tbody, table#layout > tbody > tr, table#layout > tbody > tr > td {
-    display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box;
-  }
-  body:has(#sublayout) #main, #main { padding-left: 14px !important; padding-right: 14px !important; box-sizing: border-box; }
-  #subpage { padding: 1rem 0 !important; overflow: visible !important; }
-  #subpage img, #page img, #page video, #page iframe { max-width: 100%; }
-  #page pre, #page .katex-display { overflow-x: auto; }
-  #page, #subpage { overflow-wrap: anywhere; }
-  body:has(#sublayout) table#sublayout tr > td#menu, body:has(#sublayout) div#menu {
-    display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none;
-  }
-  #menu > * { flex: 0 0 auto !important; width: auto !important; }
-  #menu a.active { border-left: 0 !important; border-bottom: 2px solid #58a6ff !important; }
+  .site-main :is(img, video, iframe) { max-width: 100%; }
+  .site-main :is(pre, .katex-display) { overflow-x: auto; }
+  .site-main { overflow-wrap: anywhere; }
 
   /* Home page */
   .hub-left .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; }

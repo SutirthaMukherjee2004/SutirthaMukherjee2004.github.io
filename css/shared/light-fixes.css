@@ -4,13 +4,13 @@
    every body; it only gives these rules enough weight to win. */
 
 /* Headings and main text */
-body.light-mode:not(#_):not(#_):not(#_) :is(h1, .header h1, .intro-hi, .deg, .me, .pub-histo-y-mark, .section-nav, .section-nav strong, .info-panel h3, .pub-stat strong, .update-info strong, #subpage li strong, .book-description, .graph-sidebar h3){
+body.light-mode:not(#_):not(#_):not(#_) :is(h1, .intro-hi, .deg, .me, .pub-histo-y-mark, .section-nav, .section-nav strong, .info-panel h3, .pub-stat strong, .update-info strong, #subpage li strong, .book-description, .graph-sidebar h3){
   color:#0f172a !important;
 }
-body.light-mode:not(#_):not(#_):not(#_) :is(.header-welcome, .inst, .pub-year-label, .pub-histogram-legend span, .pub-histo-key, .update-info, .physics-header p, figcaption, .intro-text .instructions, .intro-text .instructions strong, .close-intro, .legend span, .legend-item, .graph-sidebar label, .info-panel p, .info-panel strong, .private-notice p, .gallery-source-note, .subtitle, .pub-stat span, .quote-author, .book-author){
+body.light-mode:not(#_):not(#_):not(#_) :is(.inst, .pub-year-label, .pub-histogram-legend span, .pub-histo-key, .update-info, .physics-header p, figcaption, .intro-text .instructions, .intro-text .instructions strong, .close-intro, .legend span, .legend-item, .graph-sidebar label, .info-panel p, .info-panel strong, .private-notice p, .gallery-source-note, .subtitle, .pub-stat span, .quote-author, .book-author){
   color:#424a53 !important;
 }
-body.light-mode:not(#_):not(#_):not(#_) :is(.read-more, .section h4, .book-title, .graph-controls-btn, .topnav a.active){ color:#0969da !important; }
+body.light-mode:not(#_):not(#_):not(#_) :is(.read-more, .section h4, .book-title, .graph-controls-btn){ color:#0969da !important; }
 body.light-mode:not(#_):not(#_):not(#_) .graph-controls-btn{ background:#eaf2ff !important; border-color:#0969da !important; }
 
 /* Badges, counters and buttons */
@@ -49,3 +49,5 @@ body.light-mode:not(#_):not(#_):not(#_) .snav-drawer{ box-shadow:none !important
 body.light-mode.snav-open:not(#_):not(#_):not(#_) .snav-drawer{ box-shadow:4px 0 24px rgba(31,35,40,.18) !important; }
 body.light-mode:not(#_):not(#_):not(#_) .timeline::before{ background:#d0d7de !important; }
 body.light-mode:not(#_):not(#_):not(#_) .timeline-item:not(:first-child) .timeline-dot{ background:#ffffff !important; border-color:#8c959f !important; }
+body.light-mode:not(#_):not(#_):not(#_) .minipic{ background:#ffffff !important; border-color:#d0d7de !important; }
+body.light-mode:not(#_):not(#_):not(#_) a.col{ color:#0969da !important; }

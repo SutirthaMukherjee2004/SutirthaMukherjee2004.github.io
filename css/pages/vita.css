@@ -9,83 +9,11 @@
     --active-bg: #2a3038;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-
-body {
-    font-family: 'EB Garamond', serif;
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--primary-text);
-    background-color: var(--bg-color);
-}
-
-a { color: var(--accent-blue); text-decoration: none; transition: color 0.3s ease; }
-
-#layout { display: block; }
-
 /* --- Left Navigation Menu --- */
-#menu {
-    width: 220px;
-    min-width: 220px;
-    background: var(--menu-bg);
-    padding: 1.5rem 1rem;
-    font-family: 'EB Garamond', serif;
-    position: static;
-    top: auto;
-    align-self: stretch;
-}
-
-#menu a.nav-link {
-    display: block;
-    margin: 20px 0;
-    padding: 10px;
-    background: transparent;
-    border-radius: 6px;
-    color: #58a6ff;
-    text-decoration: none;
-    text-align: center;
-    font-size: 20px;
-    transition: all 0.3s ease;
-}
-
-#menu a.nav-link:hover {
-    background: rgba(28, 33, 40, 0.3);
-    transform: translateX(5px);
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-    text-decoration: none;
-}
-
-#menu a.nav-link.active {
-    background-color: var(--active-bg);
-    color: var(--header-text);
-    font-weight: bold;
-    transform: translateX(5px);
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-}
 
 /* --- Main Content Area --- */
-#main-content-wrapper {
-    flex-grow: 1;
-    min-width: 0; /* Prevents flexbox overflow */
-}
-
-#main-content {
-    padding: 0;
-}
 
 /* --- Top Header (Full Width) --- */
-.top-header { text-align: center; padding: 1rem 1rem 2rem 1rem; background-color: var(--bg-color); }
-#galaxies { max-width: 70em; width: 100%; margin: 1em auto; opacity: 0.85; }
-.horizontal-bars { margin: 1rem 0; max-width: 100%; }
-hr { border: none; height: 1px; background-color: var(--border-color); }
-
-.nav {
-    display: flex; justify-content: center; flex-wrap: wrap; font-size: 1.5em;
-    margin: 1rem 0; font-family: 'EB Garamond', serif;
-}
-.nav a { color: #58a6ff; text-decoration: none; padding: 0 0.7rem; transition: all 0.3s ease; }
-.nav a:hover { color: #1f6feb; text-shadow: 0 0 8px rgba(88, 166, 255, 0.5); text-decoration: none; }
-.nav a:not(:last-child)::after { content: "·"; margin-left: 0.7rem; color: var(--secondary-text); }
 
 /* --- CV Header & Content --- */
 .cv-header { text-align: center; margin-bottom: 0; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
@@ -165,8 +93,3 @@ hr { border: none; height: 1px; background-color: var(--border-color); }
 }
 
 /* --- RESPONSIVE STYLES --- */
-#menu-toggle, #overlay { display: none !important; }
-
-@media (max-width: 992px) {
-    #main-content { padding: 0; }
-}

@@ -1,145 +1,6 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 /* --- FONT CHANGED HERE --- */
-body {
-    font-family: 'EB Garamond', serif; /* Using a LaTeX-style serif font */
-    background-color: #0d1117;
-    width: 100%;
-    overflow-x: hidden;
-}
-
-#layout {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-#top {
-    background-color: #0d1117;
-    padding: 20px;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding: 1rem 0;
-}
-
-.header h1 {
-    font-size: 2.5em;
-    font-weight: 300;
-    color: #f0f6fc;
-    margin-bottom: 1rem;
-}
-
-#galaxies {
-    max-width: 100%;
-    height: auto;
-}
-
-.horizontal-bars {
-    margin: 1rem auto;
-    max-width: 90%;
-}
-
-.upper { margin-bottom: 2px; }
-.lower { margin-top: 2px; }
-
-hr {
-    border: none;
-    height: 1px;
-    background-color: #30363d;
-}
-
-.nav,
-#nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    font-size: 1.5em;
-    margin: 1rem 0;
-}
-
-.nav a,
-#nav a {
-    color: #58a6ff;
-    text-decoration: none;
-    padding: 0 0.7rem;
-    transition: all 0.3s ease;
-}
-
-.nav a:hover,
-#nav a:hover {
-    color: #1f6feb;
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-}
-
-.nav a:not(:last-child)::after,
-#nav a:not(:last-child)::after {
-    content: "·";
-    margin-left: 0.7rem;
-    color: #484f58;
-}
-
-#main {
-    flex: 1;
-    width: 100%;
-    overflow: hidden;
-}
-
-#page {
-    width: 100%;
-    height: 100%;
-}
-
-#sublayout {
-    width: 100%;
-    height: calc(100vh - 200px);
-    display: flex;
-}
 
 /* --- MENU STYLING UPDATED --- */
-#menu {
-    width: 200px;
-    min-width: 180px;
-    background: #161b22;
-    padding: 20px 15px;
-    height: 100%;
-    overflow-y: auto;
-    flex-shrink: 0;
-}
-
-#menu a {
-    display: block;
-    margin: 20px 0; /* Increased vertical spacing from 12px to 20px */
-    padding: 10px;
-    background: transparent; /* Made background transparent */
-    border: none; /* Removed border */
-    color: #58a6ff;
-    text-decoration: none;
-    text-align: center;
-    font-size: 20px; /* Increased font size from 13px to 16px */
-    transition: all 0.3s ease;
-}
-
-#menu a:hover {
-    background: rgba(28, 33, 40, 0.3); /* Subtle hover effect */
-    transform: translateX(5px);
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-}
-
-#subpage {
-    flex: 1;
-    position: relative;
-    height: 100%;
-    background: #0d1117;
-    overflow: hidden;
-}
 
 #graph {
     width: 100%;
@@ -406,20 +267,8 @@ hr {
     font-size: 16px; /* Increased font size */
 }
 
-#bottom {
-    background-color: #0d1117;
-    padding: 20px;
-    text-align: center;
-    color: #8b949e;
-    font-size: 14px;
-}
-
 /* Responsive design */
 @media (max-width: 1024px) {
-    #menu {
-        width: 160px;
-        min-width: 140px;
-    }
     .intro-text {
         left: 180px; /* Adjust for smaller menu */
         max-width: 400px;
@@ -427,26 +276,6 @@ hr {
 }
 
 @media (max-width: 768px) {
-    #sublayout {
-        flex-direction: column;
-        height: calc(100vh - 250px);
-    }
-    #menu {
-        width: 100%;
-        height: auto;
-        display: flex;
-        flex-wrap: wrap;
-        padding: 10px;
-        gap: 10px;
-        border-right: none;
-    }
-    #menu a {
-        flex: 1 1 calc(50% - 5px);
-        margin: 0;
-    }
-    #subpage {
-        height: 600px;
-    }
 
     /* --- INTRO TEXT RESET FOR MOBILE --- */
     .intro-text {
@@ -466,12 +295,6 @@ hr {
 }
 
 @media (max-width: 480px) {
-    #menu a {
-        flex: 1 1 100%;
-    }
-    #subpage {
-        height: 500px;
-    }
     .intro-text .instructions {
         display: none; /* Hide on mobile to save space */
     }

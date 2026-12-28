@@ -1,0 +1,201 @@
+/* The writing inside a page: titles, lists, floating pictures, picture tables. */
+#subpage { font-size: 1rem; line-height: 1.6; color: #c9d1d9; overflow-wrap: break-word; }
+#subpage h1 { margin: 0 0 .65rem; color: #58a6ff; font-size: 2rem; font-weight: 300; line-height: 1.2; text-align: left; text-shadow: none; }
+#subpage :is(.physics-header, .resources-header, .page-header) { margin: 0 0 1.35rem; padding: 0 0 1rem; border: 0; border-bottom: 1px solid #30363d; text-align: left; }
+#subpage :is(.physics-header, .resources-header, .page-header) p { margin: .25rem 0 0; color: #9da7b3; font-size: 1rem; line-height: 1.45; }
+:where(#subpage) li { margin: .8em 0; }
+:where(#subpage) :is(ul, ol) { padding-left: 1.4em; }
+@media (max-width: 760px) { #subpage h1 { font-size: 1.55rem; } }
+
+
+.authors {
+    font-size: smaller;
+    color: #8b949e;
+}
+
+.col {
+    color: #58a6ff;
+}
+
+.center {
+    text-align: center;
+}
+
+.separator {
+    text-align: center;
+    clear: both;
+}
+
+.clear {
+    clear: both;
+}
+
+.math {
+    white-space: nowrap;
+    font-family: 'Computer Modern', 'Times New Roman', serif;
+}
+
+.whatsnew {
+    font-size: 150%;
+    margin-top: 2em;
+    color: #f0f6fc;
+}
+/* Card styles */
+.right {
+    width: 20em;
+    float: right;
+    clear: right;
+    margin: 0.2em 0 1em 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.rightdark {
+    width: 20em;
+    float: right;
+    margin: 0.2em 0 1em 1em;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.centerpic {
+    float: left;
+    width: 40em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.centerdark {
+    width: 20em;
+    float: none;
+    margin: 0.2em auto 0.8em auto;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+.littlepic {
+    float: left;
+    width: 12em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.minipic {
+    float: right;
+    clear: right;
+    width: 10em;
+    margin: 1em;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.textpic {
+    float: none;
+    width: 12em;
+    margin: 1em auto;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 1em;
+    padding: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #c9d1d9;
+}
+
+/* Hover effects for cards */
+.right:hover,
+.centerpic:hover,
+.littlepic:hover,
+.textpic:hover,
+.rightdark:hover,
+.centerdark:hover,
+.minipic:hover {
+    transform: translateY(-3px);
+    border-color: #58a6ff;
+    background: #1c2128;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+/* Lightbox/Gallery styles */
+.lightbox {
+    clear: both;
+    margin: 0 0 1em 0;
+    border-spacing: 0 1em;
+    width: 100%;
+    table-layout: fixed;
+}
+
+td.spacer {
+    width: 33%;
+}
+
+td.slide {
+    border: 1px solid #30363d;
+    border-radius: 0.5em;
+    background-color: #161b22;
+    min-width: 9em;
+    min-height: 9em;
+    width: 9em;
+    height: 9em;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.slide:hover {
+    border-color: #58a6ff;
+    background: #1c2128;
+    box-shadow: 0 4px 16px rgba(88, 166, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.slide img {
+    max-width: 8em;
+    max-height: 8em;
+    margin: 0.5em;
+    box-sizing: border-box;
+    border: 0.1em solid #30363d;
+    border-radius: 4px;
+    filter: brightness(0.9);
+    transition: filter 0.3s ease;
+}
+
+.slide:hover img {
+    filter: brightness(1.1);
+}
+
+@media (max-width: 768px) {
+    .right, .rightdark, .centerpic, .centerdark, .littlepic, .minipic, .textpic {
+        float: none;
+        width: 100%;
+        margin: 1em 0;
+    }
+}

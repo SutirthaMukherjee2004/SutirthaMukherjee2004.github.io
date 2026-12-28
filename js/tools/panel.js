@@ -21,7 +21,7 @@ document.querySelectorAll('[data-confirm]').forEach((form) => {
 document.querySelectorAll('form[enctype]').forEach((form) => form.addEventListener('submit', () => {
   const button = form.querySelector('.btn-primary');
   button.disabled = true;
-  button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving…';
+  button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>' + (button.dataset.busy || 'Saving…');
 }));
 
 document.querySelectorAll('[data-submit-on-change]').forEach((select) => {

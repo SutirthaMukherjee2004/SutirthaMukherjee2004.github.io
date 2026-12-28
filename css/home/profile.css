@@ -64,17 +64,13 @@
     transition: color 0.22s ease, opacity 0.22s ease;
 }
 
-.content p.bio-collapsible:hover,
-.content p.bio-collapsible:focus,
-.content p.bio-collapsible.is-expanded {
+.content p.bio-collapsible:hover, .content p.bio-collapsible:focus, .content p.bio-collapsible.is-expanded {
     max-height: 18em;
     color: #e6edf3;
     outline: none;
 }
 
-.content p.bio-collapsible:hover::after,
-.content p.bio-collapsible:focus::after,
-.content p.bio-collapsible.is-expanded::after {
+.content p.bio-collapsible:hover::after, .content p.bio-collapsible:focus::after, .content p.bio-collapsible.is-expanded::after {
     opacity: 0;
     pointer-events: none;
 }
@@ -88,9 +84,7 @@ body.light-mode .content p.bio-collapsible {
     color: #57606a;
 }
 
-body.light-mode .content p.bio-collapsible:hover,
-body.light-mode .content p.bio-collapsible:focus,
-body.light-mode .content p.bio-collapsible.is-expanded {
+body.light-mode .content p.bio-collapsible:hover, body.light-mode .content p.bio-collapsible:focus, body.light-mode .content p.bio-collapsible.is-expanded {
     color: #24292f;
 }
 
@@ -137,14 +131,6 @@ body.light-mode .content p.bio-collapsible.is-expanded {
     font-weight: 300;
     line-height: 1.12;
     color: #f0f6fc;
-}
-
-.header-welcome {
-    color: #b8c1cc;
-    font-size: 0.82em;
-    line-height: 1.35;
-    margin: -0.05rem 0 0.42rem;
-    letter-spacing: 0;
 }
 
 .profile-title {

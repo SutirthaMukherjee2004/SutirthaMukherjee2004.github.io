@@ -1,136 +1,14 @@
 /* Reset and Base Styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'EB Garamond', serif;
-    background-color: #0d1117;
-    color: #e6edf3;
-    width: 100%;
-    overflow-x: hidden;
-}
 
 /* Layout Structure */
-#layout {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-#top {
-    background-color: #0d1117;
-    padding: 20px;
-    text-align: center;
-}
-
-#galaxies {
-    max-width: 100%;
-    height: auto;
-}
 
 /* Navigation */
-hr {
-    border: none;
-    height: 1px;
-    background-color: #30363d;
-    margin: 0 auto;
-    max-width: 90%;
-}
-
-.upper { margin-bottom: 2px; }
-.lower { margin-top: 2px; }
-
-#nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    font-size: 1.5em;
-    margin: 1rem 0;
-}
-
-#nav a {
-    color: #58a6ff;
-    text-decoration: none;
-    padding: 0 0.7rem;
-    transition: all 0.3s ease;
-}
-
-#nav a:hover {
-    color: #1f6feb;
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-}
-
-#nav a:not(:last-child)::after {
-    content: "·";
-    margin-left: 0.7rem;
-    color: #484f58;
-}
 
 /* Main Content Area */
-#main {
-    flex: 1;
-    width: 100%;
-    overflow: hidden;
-}
-
-#page {
-    width: 100%;
-    height: 100%;
-}
-
-#sublayout {
-    width: 100%;
-    min-height: calc(100vh - 200px);
-    display: flex;
-}
 
 /* Menu Sidebar */
-#menu {
-    width: 200px;
-    min-width: 180px;
-    background: #161b22;
-    padding: 20px 15px;
-    height: 100%;
-    overflow-y: auto;
-    flex-shrink: 0;
-}
-
-#menu a {
-    display: block;
-    margin: 20px 0;
-    padding: 10px;
-    background: transparent;
-    color: #58a6ff;
-    text-decoration: none;
-    text-align: center;
-    font-size: 20px;
-    transition: all 0.3s ease;
-}
-
-#menu a:hover {
-    background: rgba(28, 33, 40, 0.3);
-    transform: translateX(5px);
-    text-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
-}
-
-#menu a.redcol {
-    color: #ff6b6b;
-    font-weight: 600;
-}
 
 /* Subpage Content */
-#subpage {
-    flex: 1;
-    position: relative;
-    background: #0d1117;
-    overflow: auto;
-    padding: 20px 40px;
-    max-width: 100%;
-}
 
 /* Content Styles */
 .resources-header {
@@ -262,60 +140,10 @@ hr {
 }
 
 /* Bottom Section */
-#bottom {
-    background-color: #0d1117;
-    padding: 20px;
-    text-align: center;
-    color: #8b949e;
-    font-size: 0.9em;
-    margin-top: 3em;
-}
 
 /* Responsive Design */
-@media (max-width: 1024px) {
-    #menu {
-        width: 160px;
-        min-width: 140px;
-    }
-}
-
-@media (max-width: 768px) {
-    #sublayout {
-        flex-direction: column;
-        height: auto;
-    }
-    
-    #menu {
-        width: 100%;
-        height: auto;
-        display: flex;
-        flex-wrap: wrap;
-        padding: 10px;
-        gap: 10px;
-    }
-    
-    #menu a {
-        flex: 1 1 calc(50% - 5px);
-        margin: 0;
-        font-size: 16px;
-    }
-    
-    #subpage {
-        min-height: 600px;
-        padding: 20px;
-    }
-}
 
 @media (max-width: 480px) {
-    #menu a {
-        flex: 1 1 100%;
-        font-size: 14px;
-    }
-    
-    #subpage {
-        min-height: 500px;
-        padding: 15px;
-    }
     
     .resources-header h1 {
         font-size: 1.8em;
@@ -327,4 +155,4 @@ hr {
 }
 
 /* Links outside the lists, which the browser would otherwise show in its own dark blue. */
-:where(#subpage, #bottom) a{ color:#58a6ff; }
+:where(#subpage, #bottom) a { color:#58a6ff; }

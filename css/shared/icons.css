@@ -11,7 +11,6 @@ body.light-mode .theme-toggle .bi-sun-fill { display: block; }
 .site-info-toggle > .bi { font-style: normal; }
 .site-info-popover { font-style: normal; }
 .site-love-heart { font-size: 12px; }
-.topnav .caret { display: inline-block; margin-left: .2rem; font-size: .55em; vertical-align: .1em; -webkit-text-stroke: 1px; }
 .scroll-top-page .bi { font-size: 26px; }
 .scroll-top-panel .bi { font-size: 18px; }
 .home-corner .bi { font-size: 19px; }
