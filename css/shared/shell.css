@@ -2,7 +2,7 @@
    Nothing outside this file may style these. */
 :root { --edge: clamp(1rem, 4vw, 3.5rem); --sidebar: 260px; --line: #30363d; --bg: #0d1117; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
-html { overflow-y: scroll; background: var(--bg); }
+html { overflow-y: scroll; } /* no background here: it would cover the patterns behind the page */
 body {
   display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: #c9d1d9;
   font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -71,7 +71,6 @@ hr { height: 1px; border: 0; background-color: var(--line); }
 
 /* Light mode */
 body.light-mode { --line: #d0d7de; --bg: #f6f8fa; color: #24292f; }
-html:has(body.light-mode) { background: #f6f8fa; }
 body.light-mode a, body.light-mode a:visited,
 body.light-mode :is(.site-nav > a, .site-nav .dropbtn, .site-main .col, .back-to-top) { color: #0969da; }
 body.light-mode a:hover { color: #0550ae; text-shadow: none; }
