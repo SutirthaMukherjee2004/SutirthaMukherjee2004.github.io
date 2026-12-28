@@ -1,21 +1,17 @@
-// The Movies page: loops play while they are in view, and a click opens the movie or runs the sketch.
+// Loops play while they are in view, and a click opens the movie or runs the sketch.
+// `open` turns the address on a card into one the browser can play; the private page decrypts there.
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   || (navigator.connection && navigator.connection.saveData);
 
-const watch = new IntersectionObserver((entries) => entries.forEach(({ target: video, isIntersecting }) => {
+const watch = new IntersectionObserver((entries) => entries.forEach(async ({ target: video, isIntersecting }) => {
+  video.wanted = isIntersecting;
   if (!isIntersecting) {
     video.pause();
     return;
   }
-  if (!video.src) video.src = video.dataset.loop; // nothing is loaded before the card is seen
-  video.play().catch(() => {});
+  if (!video.src) video.src = await video.open(video.dataset.loop); // nothing is loaded before the card is seen
+  if (video.wanted) video.play().catch(() => {});
 }), { rootMargin: '80px' });
-
-document.querySelectorAll('video[data-loop]').forEach((video) => {
-  video.muted = true;
-  video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
-  if (!still) watch.observe(video);
-});
 
 const viewer = document.createElement('dialog');
 viewer.className = 'figure-viewer movie-viewer';
@@ -24,9 +20,9 @@ viewer.innerHTML = `<div class="movie-stage"></div><nav><span></span>
 document.body.append(viewer);
 const stage = viewer.querySelector('.movie-stage');
 
-function player({ movie, sketch, picture, title }) {
+async function player({ movie, sketch, picture, title }, open) {
   const element = document.createElement(movie ? 'video' : sketch ? 'iframe' : 'img');
-  element.src = movie || sketch || picture;
+  element.src = movie ? await open(movie) : sketch || picture;
   if (movie) {
     Object.assign(element, { controls: true, autoplay: true, loop: true, playsInline: true, disablePictureInPicture: true });
     element.setAttribute('controlslist', 'nodownload noremoteplayback');
@@ -40,13 +36,25 @@ function player({ movie, sketch, picture, title }) {
   return element;
 }
 
-document.querySelectorAll('.image-card-main').forEach((card) => card.addEventListener('click', () => {
-  const { title, credit } = card.dataset;
-  stage.replaceChildren(player(card.dataset));
-  viewer.querySelector('nav span').textContent = credit ? `${title}, by ${credit}` : title;
-  viewer.showModal();
-}));
+export function activate(cards, open = (address) => address) {
+  cards.querySelectorAll('video[data-loop]').forEach((video) => {
+    video.muted = true;
+    video.open = open;
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    if (!still) watch.observe(video);
+  });
+  cards.querySelectorAll('.image-card-main').forEach((card) => card.addEventListener('click', async () => {
+    const { title, credit } = card.dataset;
+    viewer.querySelector('nav span').textContent = credit ? `${title}, by ${credit}` : title;
+    stage.replaceChildren();
+    viewer.showModal();
+    const element = await player(card.dataset, open);
+    if (viewer.open) stage.replaceChildren(element);
+  }));
+}
 viewer.addEventListener('click', (event) => {
   if (event.target === viewer || event.target.closest('button')) viewer.close();
 });
 viewer.addEventListener('close', () => stage.replaceChildren()); // stops the movie or the sketch
+
+document.querySelectorAll('[data-movies]').forEach((grid) => activate(grid));

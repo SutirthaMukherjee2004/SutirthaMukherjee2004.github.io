@@ -168,7 +168,7 @@
 <div class="image-gallery-section">
     <h1 class="image-gallery-title">Movies, Processing & p5.js Gallery</h1>
     <h2 class="media-group-title">Animations and Movies </h2>
-    <div id="animationGrid" class="image-grid animation-grid">
+    <div id="animationGrid" class="image-grid animation-grid" data-movies>
 <div class="image-card">
 <button type="button" class="image-card-main" data-title="Black Hole Merger" data-movie="WhatsApp Video 2026-07-14 at 22.26.22.mp4">
 <span class="image-container">
@@ -202,51 +202,6 @@
 <img src="thumbs/videos/fractals.webp" alt="Fractals" loading="lazy" decoding="async">
 <video data-loop="loops/fractals.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
 <span class="image-title" title="Fractals">Fractals</span>
-</button>
-</div>
-
-<div class="image-card">
-<button type="button" class="image-card-main" data-title="Newton Fractals" data-movie="opengl/newton-fractals.mp4">
-<span class="image-container">
-<img src="thumbs/videos/newton-fractals.webp" alt="Newton Fractals" loading="lazy" decoding="async">
-<video data-loop="loops/newton-fractals.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
-<span class="image-title" title="Newton Fractals">Newton Fractals</span>
-</button>
-</div>
-
-<div class="image-card">
-<button type="button" class="image-card-main" data-title="Mandelbrot Zoom" data-movie="opengl/mandelbrot-zoom.mp4">
-<span class="image-container">
-<img src="thumbs/videos/mandelbrot-zoom.webp" alt="Mandelbrot Zoom" loading="lazy" decoding="async">
-<video data-loop="loops/mandelbrot-zoom.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
-<span class="image-title" title="Mandelbrot Zoom">Mandelbrot Zoom</span>
-</button>
-</div>
-
-<div class="image-card">
-<button type="button" class="image-card-main" data-title="Julia Set" data-movie="opengl/julia-set.mp4">
-<span class="image-container">
-<img src="thumbs/videos/julia-set.webp" alt="Julia Set" loading="lazy" decoding="async">
-<video data-loop="loops/julia-set.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
-<span class="image-title" title="Julia Set">Julia Set</span>
-</button>
-</div>
-
-<div class="image-card">
-<button type="button" class="image-card-main" data-title="L-System Curves" data-movie="opengl/l-system-curves.mp4">
-<span class="image-container">
-<img src="thumbs/videos/l-system-curves.webp" alt="L-System Curves" loading="lazy" decoding="async">
-<video data-loop="loops/l-system-curves.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
-<span class="image-title" title="L-System Curves">L-System Curves</span>
-</button>
-</div>
-
-<div class="image-card">
-<button type="button" class="image-card-main" data-title="Neon Kaleidoscope" data-credit="Sutirtha Mukherjee, after a tutorial by kishimisu" data-movie="opengl/neon-kaleidoscope.mp4">
-<span class="image-container">
-<img src="thumbs/videos/neon-kaleidoscope.webp" alt="Neon Kaleidoscope" loading="lazy" decoding="async">
-<video data-loop="loops/neon-kaleidoscope.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video></span>
-<span class="image-title" title="Neon Kaleidoscope">Neon Kaleidoscope<small>by Sutirtha Mukherjee, after a tutorial by kishimisu</small></span>
 </button>
 </div>
 
@@ -404,9 +359,10 @@
 </div>
 
     </div>
+    <p class="media-group-note"><a href="../../private.html"><i class="bi bi-lock-fill" aria-hidden="true"></i> OpenGL and fractal movies</a> (private)</p>
     <h2 class="media-group-title">p5.js Sketches </h2>
     <p class="media-group-note">Every sketch runs in your browser: click one to play with it. The code is on <a href="https://github.com/SutirthaMukherjee2004/Processing-p5.js" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-    <div id="imageGrid" class="image-grid">
+    <div id="imageGrid" class="image-grid" data-movies>
 <div class="image-card">
 <button type="button" class="image-card-main" data-title="Astar" data-sketch="../../teaching/sketches/a-star/index.html">
 <span class="image-container">
