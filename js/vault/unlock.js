@@ -14,6 +14,12 @@
   const field = form.querySelector('input[type=password]');
   const button = form.querySelector('button');
 
+  // Browsers keep a page for ten minutes. When the website was opened for everybody meanwhile, show it at once.
+  if (start) {
+    fetch(window.location.href, { cache: 'reload' }).then((answer) => answer.text())
+      .then((text) => { if (text && !text.includes('id="unlock"')) window.location.reload(); }).catch(() => {});
+  }
+
   if (start) {
     start.addEventListener('click', () => {
       start.hidden = true;

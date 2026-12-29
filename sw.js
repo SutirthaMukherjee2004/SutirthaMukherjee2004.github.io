@@ -30,6 +30,7 @@ async function forget() {
   list = undefined;
   engine = null;
   await Vault.kept.clear();
+  await caches.delete('program');
 }
 
 async function newest(key) {
@@ -62,13 +63,26 @@ async function sealed(bin, from, to) {
   return answer.status === 206 ? data : data.subarray(from, to + 1);
 }
 
+// The editor's program (12 MB) and data stay in the browser, still encrypted, so it starts quickly the next time.
+async function keptProgram(entry) {
+  const box = await caches.open('program');
+  const address = `/${entry.b}`;
+  const old = await box.match(address);
+  if (old) return new Uint8Array(await old.arrayBuffer());
+  const data = await sealed(entry.b, 0, entry.n + Math.max(1, Math.ceil(entry.n / CHUNK)) * EXTRA - 1);
+  await box.put(address, new Response(data)).catch(() => {});
+  const used = new Set(Object.values(list.files).map(({ b }) => `/${b}`));
+  for (const request of await box.keys()) if (!used.has(new URL(request.url).pathname)) await box.delete(request);
+  return data;
+}
+
 async function pieces(key, entry, first, last) {
   const total = entry.n + Math.max(1, Math.ceil(entry.n / CHUNK)) * EXTRA;
   const end = Math.min(total, (last + 1) * (CHUNK + EXTRA)) - 1;
   return Vault.open(key, entry.b, entry.n, await sealed(entry.b, first * (CHUNK + EXTRA), end), first);
 }
 
-async function opened(key, entry, range) {
+async function opened(key, entry, range, keep) {
   const headers = { 'Content-Type': entry.t, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', ...SAFE };
   const wish = /^bytes=(\d+)-(\d*)$/.exec(range || '');
   const lastPiece = Math.max(0, Math.ceil(entry.n / CHUNK) - 1);
@@ -85,6 +99,7 @@ async function opened(key, entry, range) {
     });
   }
   headers['Content-Length'] = entry.n;
+  if (keep) return new Response(await Vault.open(key, entry.b, entry.n, await keptProgram(entry), 0), { headers });
   if (lastPiece < MOST) return new Response(await pieces(key, entry, 0, lastPiece), { headers });
   let next = 0;
   return new Response(new ReadableStream({
@@ -175,7 +190,7 @@ async function answer(event) {
       if (online.status !== 404) return online;
     } else {
       try {
-        return await opened(key, entry, request.headers.get('Range'));
+        return await opened(key, entry, request.headers.get('Range'), /^(vendor\/pyodide|vault)\//.test(path));
       } catch (error) {
         if (!engine) throw error;
       }
