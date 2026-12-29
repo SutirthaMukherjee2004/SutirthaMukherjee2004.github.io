@@ -6,6 +6,9 @@ importScripts('/js/vault/crypto.js');
 
 const { CHUNK, EXTRA } = Vault;
 const MOST = 4; // pieces per answer while a movie plays
+const SAFE = { // what GitHub Pages cannot say
+  'Content-Security-Policy': "frame-ancestors 'self'", 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
 const RAW = 'https://raw.githubusercontent.com/';
 let session;          // {key, until}
 let list;             // the list of files, see extra_utils/sealed.py
@@ -66,7 +69,7 @@ async function pieces(key, entry, first, last) {
 }
 
 async function opened(key, entry, range) {
-  const headers = { 'Content-Type': entry.t, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
+  const headers = { 'Content-Type': entry.t, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store', ...SAFE };
   const wish = /^bytes=(\d+)-(\d*)$/.exec(range || '');
   const lastPiece = Math.max(0, Math.ceil(entry.n / CHUNK) - 1);
   if (wish) {
@@ -136,9 +139,10 @@ const note = (message) => new Response(`<!DOCTYPE html><meta charset="utf-8"><bo
 
 async function answer(event) {
   const { request } = event;
+  const url = new URL(request.url);
+  if (url.pathname.startsWith('//')) return Response.redirect('/', 303); // looks like the address of another website
   const key = await currentKey();
   if (!key) return fetch(request);
-  const url = new URL(request.url);
   let path = decodeURIComponent(url.pathname).slice(1);
   if (path === '' || path.endsWith('/')) path = path.startsWith('admin') ? path : `${path}index.html`;
   if (path === 'logout') {

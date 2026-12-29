@@ -1,6 +1,13 @@
 // The log in on GitHub Pages. The password never leaves the browser: it opens the key, and the key opens the website.
 /* global Vault */
 (() => {
+  // Never inside another website: there the password could be watched or the click be stolen.
+  let own = window.top === window.self;
+  try { own = own || window.top.location.origin === window.location.origin; } catch (error) { /* another website */ }
+  if (!own) {
+    document.body.textContent = 'Please open this website in a window of its own.';
+    return;
+  }
   const form = document.getElementById('unlock');
   const start = document.getElementById('start');
   const message = form.querySelector('.message');

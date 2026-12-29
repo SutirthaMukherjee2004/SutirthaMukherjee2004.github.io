@@ -25,6 +25,9 @@ Disallow: /*.bmp
 Disallow: /*.tif
 Disallow: /*.tiff
 Disallow: /*.ico
+Disallow: /*.mp4
+Disallow: /*.webm
+Disallow: /*.mov
 Disallow: /images/
 Disallow: /Smukh/
 Disallow: /docs/
