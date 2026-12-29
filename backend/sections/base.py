@@ -157,6 +157,10 @@ class Section:
         rows.insert(new, rows.pop(old))
         for position, item in enumerate(rows):
             item.position = position
+        self.arranged(rows)
+
+    def arranged(self, rows):
+        """The rows have a new order: what shows the same things elsewhere has to follow."""
 
     def arrange(self, chosen):
         """Put these rows into the given order; rows that are not among them keep their places."""
@@ -169,6 +173,7 @@ class Section:
             rows[place] = row
         for position, row in enumerate(rows):
             row.position = position
+        self.arranged(rows)
 
     def partners(self, row):
         """The rows this one can be merged with."""

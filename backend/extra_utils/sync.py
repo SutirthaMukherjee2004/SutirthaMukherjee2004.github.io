@@ -12,6 +12,7 @@ from config import BASE_DIR, DATA_DIR
 from extra_utils.backup import make_backup
 from extra_utils.publish import publish_soon
 from extra_utils.settings import DEFAULTS
+from extra_utils.sidebars import one_order
 from models import (Artwork, ContentBlock, Education, Experience, FeatureCard, Figure, GalleryItem, GraphLink,
                     GraphNode, Interest, LectureNote, NavItem, NewsItem, Page, Publication, PublicationFigure, Setting,
                     SidebarLink, SocialLink, Talk, TalkFigure, Topic, Translation, db)
@@ -196,6 +197,7 @@ def save(*urls):
     db.session.get(Setting, "sitemap").value = [
         {**entry, "lastmod": today} if entry["path"] in paths else entry for entry in sitemap]
     db.session.get(Setting, "last_updated").value = f"Last updated {date.today():%-d %B %Y}"
+    one_order()
     db.session.commit()
     make_backup()  # data/ still holds the state before this change
     dump_data()

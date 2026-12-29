@@ -1,5 +1,5 @@
-from extra_utils.sidebars import SECTIONS
-from models import NavItem, SidebarLink, Translation
+from extra_utils.sidebars import SECTIONS, follow, menu_of, topic_address
+from models import NavItem, SidebarLink, Topic, Translation
 
 from .base import Field, Section
 
@@ -9,7 +9,7 @@ class Navigation(Section):
     title = "Navigation bar"
     singular = "Menu entry"
     icon = "bi-list"
-    description = "The top bar and the side drawer of every page."
+    description = "The top bar, and the menu next to every page: both always show the same names in the same order."
     model = NavItem
     scope = "parent_id"
     scope_label = "Menu"
@@ -33,21 +33,29 @@ class Navigation(Section):
                     known.add(entry.href)
                     row.children.append(NavItem(label=entry.label, href=entry.href, position=len(row.children)))
 
+    def arranged(self, rows):
+        if rows[0].parent_id and menu_of("research") and rows[0].parent_id == menu_of("research").id:
+            follow(Topic.ordered(), [row.href for row in rows], topic_address)
+
     def scopes(self):
         return [(None, "Top bar")] + [(n.id, f"{n.label} drop-down") for n in NavItem.tree()]
 
 
 class SidebarLinks(Section):
     key = "sidebar-links"
-    title = "Page sidebars"
+    title = "More sidebar links"
     singular = "Sidebar link"
     icon = "bi-layout-sidebar"
-    description = "The menu on the left of every page. Research also lists all projects by itself."
+    description = ("Links in the menu next to a page that are not in its drop-down. The drop-down itself is under "
+                   "Navigation bar. Pages of the top bar stand in the order of the bar.")
     model = SidebarLink
     scope = "section"
     scope_label = "Sidebar"
     columns = ["label", "href"]
     fields = [Field("label", "Text", required=True), Field("href", "Page", required=True)]
+
+    def arranged(self, rows):
+        follow(NavItem.tree(), [row.href for row in rows])
 
     def scopes(self):
         return [(name, name.title()) for name in SECTIONS]

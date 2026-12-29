@@ -124,7 +124,7 @@ class GalleryItems(Movies):
         Field("src", "File", "file", required=True, store=media.movie_item, base="teaching/movies",
               help="A picture, or a movie of any size: it is compressed for the web and gets a poster."),
         Field("title", "Title", help="Needed for animations; pictures are named after their file."),
-        Field("credit", "Made by", help="The person to credit, when it is not your own."),
+        Field("credit", "Made by", help="A note for yourself, when it is not your own. It is not shown on the website."),
         Field("library", "Made with", help="The library or program, such as p5.js, OpenGL or Matplotlib."),
         Field("code", "Code", help="Optional: the address of the program, such as a page on GitHub."),
         Field("group", "Heading", help="For an animation: the heading it stands under.",
@@ -199,7 +199,7 @@ class PrivateMovies(Movies):
     fields = [
         Field("src", "File", "file", required=True, store=media.private_movie, folder=PRIVATE_DIR),
         Field("title", "Title", required=True),
-        Field("credit", "Made by", help="The person to credit, when it is not your own."),
+        Field("credit", "Made by", help="A note for yourself, when it is not your own. It is not shown on the website."),
         Field("library", "Made with", help="The library or program, such as p5.js, OpenGL or Matplotlib."),
         Field("code", "Code", help="Optional: the address of the program, such as a page on GitHub."),
         Field("thumb", "Thumbnail", help="Made for you."),

@@ -139,7 +139,7 @@ def movie_pieces(pieces, root, address=None):
             what = {"movie": address(piece.src) if address else piece.src}
         else:
             what = {"picture": piece.src}
-        found.append({"title": piece.name, **{k: getattr(piece, k) for k in ("credit", "library", "code") if getattr(piece, k)}, **what})
+        found.append({"title": piece.name, **{k: getattr(piece, k) for k in ("library", "code") if getattr(piece, k)}, **what})
     return found
 
 

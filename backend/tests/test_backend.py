@@ -38,6 +38,7 @@ import config  # noqa: E402
 from app import app  # noqa: E402
 from extra_utils import arxiv, publish, sealed  # noqa: E402
 from extra_utils.movies import ffmpeg, probe  # noqa: E402
+from extra_utils.sidebars import menu_of  # noqa: E402
 from extra_utils.sync import dump_data  # noqa: E402
 from freeze import freeze  # noqa: E402
 from models import Publication  # noqa: E402
@@ -703,6 +704,45 @@ class Backend(unittest.TestCase):
         newest = self.admin.get("/admin/backups").get_data(as_text=True).split('name="name" value="')[1].split('"')[0]
         self.assertIn("Only here", ZipFile(config.INSTANCE_DIR / f"backups/{newest}.zip").read("news.json").decode())
         (MEDIA / "images/from-the-web.png").unlink()
+
+    def test_menus_and_pages_always_have_the_same_order(self):
+        def menus(url):
+            page = self.admin.get(url).get_data(as_text=True)
+            bar = re.search(r'dropbtn active.*?<div class="dropdown-content">(.*?)</div>', page, re.S).group(1)
+            side = re.search(r'<nav id="menu".*?</nav>', page, re.S).group(0).split("</a>", 1)[1]
+            pick = re.compile(r'<a href="([^"]+)"[^>]*>([^<]+)</a>')
+            return [link for link in pick.findall(bar) if link[1] != "Overview"], pick.findall(side)
+
+        def same(url):
+            bar, side = menus(url)
+            self.assertTrue(bar)
+            self.assertEqual(side[:len(bar)], bar, url)
+            return [Path(href).name for href, _ in bar]
+
+        for url in ("/research.html", "/teaching.html", "/comics.html"):
+            same(url)
+        projects = [p["id"] for p in self.admin.get(f"{API}/research").get_json()]
+        self.assertEqual(self.admin.put(f"{API}/research/order", json={"ids": projects[::-1]}).status_code, 200)
+        pages = [p["page"] for p in self.admin.get(f"{API}/research").get_json()]
+        self.assertEqual(same("/research.html"), [page for page in pages if page in same("/research.html")])
+        with app.app_context():  # and the other way round, from the menu
+            entries = [str(child.id) for child in menu_of("research").children][::-1]
+        self.assertEqual(self.admin.put(f"{API}/nav-items/order", json={"ids": entries}).status_code, 200)
+        pages = [p["page"] for p in self.admin.get(f"{API}/research").get_json()]
+        self.assertEqual(same("/research.html"), [page for page in pages if page in same("/research.html")])
+        self.admin.put(f"{API}/research/order", json={"ids": projects})
+
+    def test_doi_badges_and_one_date(self):
+        for given, arxiv_id, wanted in (("", "2612.02490v2", [("10.48550/arXiv.2612.02490", "arxiv")]),
+                                        ("https://doi.org/10.5281/zenodo.1", None, [("10.5281/zenodo.1", "zenodo")]),
+                                        ("https://doi.org/10.48550/arXiv.2609.28652", "2609.28652", [("10.48550/arXiv.2609.28652", "arxiv")]),
+                                        ("10.1000/abc", "2612.02490", [("10.1000/abc", "journal"), ("10.48550/arXiv.2612.02490", "arxiv")]),
+                                        ("", None, [])):
+            self.assertEqual(Publication(doi=given, arxiv=arxiv_id).dois, wanted)
+        page = self.admin.get("/publications.html").get_data(as_text=True)
+        self.assertEqual(len(set(re.findall(r"[Ll]ast updated:? [\w ]+", page))), 1)
+        movies = self.admin.get("/teaching/movies/index.html").get_data(as_text=True)
+        self.assertNotIn("Hoffmann", movies)  # captions name the movie only
 
 
 if __name__ == "__main__":
