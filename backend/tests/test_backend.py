@@ -234,6 +234,13 @@ class Backend(unittest.TestCase):
         for name in ("rotation-curve-workflow", "catalogue-merging"):
             media.check(MEDIA / f"research/diagrams/{name}.svg")
 
+    def test_institutes_stand_in_brackets_behind_each_author(self):
+        paper = Publication(authors='A. One, <span class="me">S. Two</span>, B. Three', affiliations="A. One, S. Two | TIFR\nS. Two | IIT <B>\nC. Four | MPP")
+        text = re.sub(r"<span class=\"author-place\">|(?<=\))</span>", "", str(paper.authors_with_institutes).replace("\u00a0", " "))
+        self.assertEqual(text, 'A. One (TIFR), <span class="me">S. Two</span> (TIFR; IIT &lt;B&gt;), B. Three (C. Four: MPP)')
+        self.assertEqual(str(Publication(authors="A. One").authors_with_institutes), "A.\u00a0One")
+        self.assertIn('class="author-place"', self.page("/index.html"))
+
     def test_the_histogram_is_only_on_the_publications_page(self):
         home, page = self.page("/index.html"), self.page("/publications.html")
         self.assertNotIn("pub-histo", home + self.page("/js/home/index.js"))

@@ -1,4 +1,9 @@
 """What every piece of work has: a label, authors with their institutes, and pictures."""
+import html
+import re
+
+from markupsafe import Markup
+
 from . import db
 
 LABELS = ["Paper", "Preprint", "Project", "Thesis", "Presentation/Talk", "Poster", "Notes"]
@@ -22,6 +27,21 @@ class Work:
     @property
     def institutes(self):
         return institutes(self.affiliations)
+
+    @property
+    def authors_with_institutes(self):
+        """The authors in one line, each with the institutes in brackets: S. Mukherjee (TIFR), A. Srivastav (IIT)."""
+        authors = [(text, html.unescape(re.sub(r"<[^>]+>", "", text)).strip())
+                   for text in re.split(r",\s+(?![^<]*</)", (self.authors or "").strip()) if text]
+        found, others = {}, []
+        for names, institute in self.institutes:
+            for name in [n.strip() for n in names.split(",")] if names else [name for _, name in authors]:
+                if any(name == author for _, author in authors):
+                    found.setdefault(name, []).append(institute)
+                else:
+                    others.append(f"{name}: {institute}")
+        bracket = lambda places: Markup(' <span class="author-place">({})</span>').format("; ".join(places)) if places else ""  # noqa: E731
+        return Markup(", ").join(Markup(re.sub(r"(\b[A-Z]\.) ", "\\1\u00a0", text)) + bracket(found.get(name)) for text, name in authors) + bracket(others)
 
 
 class Pictured:
