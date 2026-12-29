@@ -90,28 +90,32 @@ def page_image(pdf, number, height):
 
 def webp(image, target, size):
     copy = image.copy()
-    copy.thumbnail((size, size))
+    copy.thumbnail(size if isinstance(size, tuple) else (size, size))
     target.parent.mkdir(parents=True, exist_ok=True)
-    copy.save(target, "WEBP", quality=88, method=6)
+    copy.save(target, "WEBP", quality=88, method=3 if BROWSER else 6)  # a browser is much slower
 
 
 @lru_cache
-def known_ratios():
+def known_shapes():
     return json.loads((INSTANCE_DIR / "ratios.json").read_text())
 
 
 @lru_cache(maxsize=None)
-def image_ratio(base, src):
-    """Width over height of a picture on the website, so a collage has its place before the pictures load."""
-    name = posixpath.normpath("/" + re.sub(r"^(\.\./)+", "", base) + src).lstrip("/")
+def image_shape(name):
+    """(width over height, width) of a picture in media/."""
     path = MEDIA_DIR / name
     if BROWSER and path.exists() and not path.stat().st_size:  # the picture itself is not here, see extra_utils/browser.py
-        return known_ratios().get(name, 1.4)
+        return known_shapes().get(name, (1.4, 0))
     try:
         with Image.open(path) as image:
-            return round(min(3.2, max(0.5, image.width / image.height)), 3)
+            return round(min(3.2, max(0.5, image.width / image.height)), 3), image.width
     except OSError:
-        return 1.4
+        return 1.4, 0
+
+
+def image_ratio(base, src):
+    """Width over height of a picture on the website, so a collage has its place before the pictures load."""
+    return image_shape(posixpath.normpath("/" + re.sub(r"^(\.\./)+", "", base) + src).lstrip("/"))[0]
 
 
 def collage_size(images, base, rows, width=6.7):

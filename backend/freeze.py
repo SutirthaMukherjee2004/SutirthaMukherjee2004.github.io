@@ -53,7 +53,7 @@ def open_files():
 
 
 def freeze(app, dist=DIST_DIR, online=None):
-    from extra_utils import vault
+    from extra_utils import bundles, vault
     from extra_utils.media import is_original
     from extra_utils.public_code import public_code
     from extra_utils.sealed import seal_site
@@ -63,7 +63,10 @@ def freeze(app, dist=DIST_DIR, online=None):
         shutil.rmtree(dist)
     skipped, sealed, index = [], {}, None
     with app.app_context():
+        bundles.make()
         private = Setting.get("private")
+    pages = visitor_pages(app, private)  # this also makes the small pictures that are still missing
+    with app.app_context():
         if private:
             files = open_files()
         else:
@@ -76,7 +79,6 @@ def freeze(app, dist=DIST_DIR, online=None):
         if vault.ready():
             sealed, index, skipped = seal_site(app, private, online or {})
 
-    pages = visitor_pages(app, private)
     for name, contents in {**files, **sealed, **pages, **public_code(), ".nojekyll": b""}.items():
         if isinstance(contents, bytes):
             write(dist / name, contents)

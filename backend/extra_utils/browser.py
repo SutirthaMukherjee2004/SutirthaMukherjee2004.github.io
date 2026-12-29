@@ -19,7 +19,7 @@ def start(media, numbers):
     global app, client
     for path in media:
         folder = BASE_DIR if path.startswith("private/") else MEDIA_DIR
-        if not (STATIC_DIR / path).exists() and not path.startswith(("css/", "js/", "vendor/")) and path != "sw.js":
+        if not (STATIC_DIR / path).exists() and not path.startswith(("css/", "js/", "all/", "vendor/")) and path != "sw.js":
             target = folder / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.touch()

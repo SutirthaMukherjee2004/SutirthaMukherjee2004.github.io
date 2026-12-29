@@ -124,14 +124,14 @@ def data_zip():
 
 def code_zip():
     files = [f for name in CODE for f in ([BASE_DIR / name] if (BASE_DIR / name).is_file() else sorted((BASE_DIR / name).rglob("*")))]
-    files += [f for f in sorted((STATIC_DIR / "js").rglob("*.js"))]
+    files += [*sorted((STATIC_DIR / "js").rglob("*.js")), STATIC_DIR / "all/list.json"]
     return zipped((f.relative_to(BASE_DIR).as_posix(), f) for f in files if f.is_file() and "__pycache__" not in f.parts)
 
 
 def ratios():
     """The browser's copy of the app does not have the pictures, but has to know their shapes."""
-    from extra_utils.media import IMAGES, image_ratio
-    return {p.relative_to(MEDIA_DIR).as_posix(): image_ratio("", p.relative_to(MEDIA_DIR).as_posix())
+    from extra_utils.media import IMAGES, image_shape
+    return {p.relative_to(MEDIA_DIR).as_posix(): image_shape(p.relative_to(MEDIA_DIR).as_posix())
             for p in sorted(MEDIA_DIR.rglob("*")) if p.suffix.lower() in IMAGES}
 
 
@@ -217,7 +217,7 @@ def take_over(index, show):
 
     for path in index["files"]:
         entry = index["files"][path]
-        if entry.get("p") or path.startswith("vault/") or (STATIC_DIR / path).exists():
+        if entry.get("p") or path.startswith(("vault/", "all/", "small/")) or (STATIC_DIR / path).exists():
             continue
         target = BASE_DIR / path if path.startswith("private/") else MEDIA_DIR / path
         if not target.exists() and target.resolve().is_relative_to(BASE_DIR):

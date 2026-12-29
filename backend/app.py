@@ -21,13 +21,14 @@ from routes.seo import seo
 from routes.tools import tools
 from extra_utils import vault
 from extra_utils.accounts import RealAddress, create_admin
-from extra_utils.assets import module_graph
+from extra_utils.bundles import page_files
 from extra_utils.icons import icon
 from extra_utils.export import export
 from extra_utils.media import collage_size, for_visitors, image_ratio, movie_pieces
 from extra_utils.security import policy, protect
 from extra_utils.settings import own_photos
 from extra_utils.sidebars import page_sidebar
+from extra_utils.small import sizes, slides
 from extra_utils.sync import sync
 from sections import GROUPS, taken_apart
 
@@ -49,7 +50,7 @@ if HOSTED:
     app.wsgi_app = RealAddress(app.wsgi_app)
 app.jinja_env.trim_blocks = True
 app.jinja_env.lstrip_blocks = True
-app.jinja_env.globals.update(module_graph=module_graph, page_sidebar=page_sidebar, image_ratio=image_ratio,
+app.jinja_env.globals.update(page_files=page_files, sizes=sizes, slides=slides, page_sidebar=page_sidebar, image_ratio=image_ratio,
                              collage_size=collage_size, movie_pieces=movie_pieces, icon=icon, policy=policy, for_visitors=for_visitors,
                              taken_apart=taken_apart)
 db.init_app(app)

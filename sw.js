@@ -14,6 +14,7 @@ let session;          // {key, until}
 let list;             // the list of files, see extra_utils/sealed.py
 let checked = 0;
 let engine;           // a port to the Flask app in the page
+let runner;           // the id of that page
 let waiting = [];     // requests that wait for it
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -30,7 +31,7 @@ async function forget() {
   list = undefined;
   engine = null;
   await Vault.kept.clear();
-  await caches.delete('program');
+  await Promise.all([caches.delete('program'), caches.delete('files')]);
 }
 
 async function newest(key) {
@@ -63,16 +64,21 @@ async function sealed(bin, from, to) {
   return answer.status === 206 ? data : data.subarray(from, to + 1);
 }
 
-// The editor's program (12 MB) and data stay in the browser, still encrypted, so it starts quickly the next time.
-async function keptProgram(entry) {
-  const box = await caches.open('program');
+// The editor's program (12 MB), and pictures, styles and scripts that were shown once, stay in the browser, still encrypted,
+// so they are there at once the next time. The name of a file changes with its contents, so nothing old is ever shown.
+const tidied = {};
+async function keptFile(entry, where) {
+  const box = await caches.open(where);
   const address = `/${entry.b}`;
   const old = await box.match(address);
   if (old) return new Uint8Array(await old.arrayBuffer());
   const data = await sealed(entry.b, 0, entry.n + Math.max(1, Math.ceil(entry.n / CHUNK)) * EXTRA - 1);
   await box.put(address, new Response(data)).catch(() => {});
-  const used = new Set(Object.values(list.files).map(({ b }) => `/${b}`));
-  for (const request of await box.keys()) if (!used.has(new URL(request.url).pathname)) await box.delete(request);
+  if (tidied[where] !== list.v) { // throw away what the website no longer has
+    tidied[where] = list.v;
+    const used = new Set(Object.values(list.files).map(({ b }) => `/${b}`));
+    for (const request of await box.keys()) if (!used.has(new URL(request.url).pathname)) await box.delete(request);
+  }
   return data;
 }
 
@@ -99,8 +105,9 @@ async function opened(key, entry, range, keep) {
     });
   }
   headers['Content-Length'] = entry.n;
-  if (keep) return new Response(await Vault.open(key, entry.b, entry.n, await keptProgram(entry), 0), { headers });
-  if (lastPiece < MOST) return new Response(await pieces(key, entry, 0, lastPiece), { headers });
+  if (keep || lastPiece < MOST) {
+    return new Response(await Vault.open(key, entry.b, entry.n, await keptFile(entry, keep ? 'program' : 'files'), 0), { headers });
+  }
   let next = 0;
   return new Response(new ReadableStream({
     async pull(stream) {
@@ -127,7 +134,14 @@ function connected() {
   });
 }
 
+// A page that was closed or loaded anew does not answer any more; waiting for it would only cost time.
+async function running() {
+  if (engine && runner && !await self.clients.get(runner)) engine = null;
+  return engine;
+}
+
 async function ask(request, once) {
+  await running();
   const port = await connected();
   const url = new URL(request.url);
   const body = ['GET', 'HEAD'].includes(request.method) ? null : await request.clone().arrayBuffer();
@@ -182,7 +196,7 @@ async function answer(event) {
     return opened(key, all.files['vault/shell.html'], null);
   }
   if (!writes && entry) {
-    if (entry.p && engine) { // the app knows the latest changes; without it, the page as it was saved
+    if (entry.p && await running()) { // the app knows the latest changes; without it, the page as it was saved
       try { return await ask(request, true); } catch (error) { /* that tab was closed */ }
     }
     if (all.open && !entry.p && !entry.x) { // a public website has its files unencrypted
@@ -227,6 +241,7 @@ self.addEventListener('message', (event) => {
     })());
   } else if (data.vault === 'app') { // the page that runs the Flask app
     [engine] = ports;
+    runner = event.source && event.source.id;
     waiting.splice(0).forEach(({ resolve }) => resolve(engine));
   } else if (data.vault === 'list') { // that page has changed something
     list = data.list;

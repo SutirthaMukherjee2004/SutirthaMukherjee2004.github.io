@@ -2,8 +2,9 @@ from urllib.parse import urljoin
 
 from flask import abort, render_template, request, url_for
 
-from extra_utils import vault
+from extra_utils import bundles, small, vault
 from models import ContentBlock, Page, Setting
+from routes.auth import current_user
 from routes.privacy import hidden
 
 
@@ -22,4 +23,6 @@ def render_page(url, **context):
         return render_template("private.html", login=server and urljoin(server, "/login"),
                                server=server and urljoin(server, "/" + url))
     text = ContentBlock.for_page(page.content) if page.content else {}
-    return render_template(page.template, page=page, root=page.root, text=text, **context)
+    if not current_user():  # the owner edits the texts on the page and gets them as they are
+        text = {key: small.in_text(html, page.root) for key, html in text.items()}
+    return bundles.finish(render_template(page.template, page=page, root=page.root, text=text, **context), page.root)

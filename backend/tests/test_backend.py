@@ -17,12 +17,16 @@ from base64 import b64decode
 from datetime import date
 from pathlib import Path
 from unittest import mock
+from urllib.parse import unquote
 from zipfile import ZipFile
 
 SOURCE = Path(__file__).resolve().parent.parent
 WORK = Path(tempfile.mkdtemp(prefix="website-test-"))
 shutil.copytree(SOURCE, WORK, dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns(".git", ".venv", "instance", "dist", "__pycache__"))
+if (SOURCE / "instance/small.json").exists():  # the small pictures are copied too, so they need not be made again
+    (WORK / "instance").mkdir()
+    shutil.copy2(SOURCE / "instance/small.json", WORK / "instance")
 site = json.loads((WORK / "data/site.json").read_text())
 (WORK / "data/site.json").write_text(json.dumps(site | {"private": False, "auto_publish": False}))
 os.environ.update(ADMIN_EMAIL="me@example.org", ADMIN_PASSWORD="correct horse", PAGES_REMOTE=str(WORK / "pages.git"))
@@ -41,7 +45,7 @@ from extra_utils.movies import ffmpeg, probe  # noqa: E402
 from extra_utils.sidebars import menu_of  # noqa: E402
 from extra_utils.sync import dump_data  # noqa: E402
 from freeze import freeze  # noqa: E402
-from models import Publication, Setting, db  # noqa: E402
+from models import Page, Publication, Setting, db  # noqa: E402
 from sections import SECTIONS  # noqa: E402
 
 assert config.BASE_DIR == WORK, "the tests must never touch the real data"
@@ -786,6 +790,51 @@ class Backend(unittest.TestCase):
         for name in start:
             self.assertEqual(now[name], start[name], name)
         self.assertNotIn("owner-split", self.admin.get("/publications.html").get_data(as_text=True))
+
+    def test_pages_are_light_and_nothing_is_missing(self):
+        from extra_utils import bundles
+        with app.app_context():
+            pages = {page.url: (page.root, bundles.styles(page, False), bundles.scripts(page, False)) for page in Page.ordered()}
+        known = bundles.current()["icons"]
+        for url, (root, styles, scripts) in pages.items():
+            html, folder = self.page(f"/{url}"), (WORK / "media" / url).parent
+            own = [link for link in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html) if "/all/" in f"/{link}"]
+            self.assertEqual(len(own), 1, url)
+            style = self.page("/" + own[0].removeprefix(root))
+            for path in styles:  # every rule of every file is in there
+                if path != bundles.ICONS:
+                    self.assertIn(bundles.css(path), style, path)
+            for name in re.findall(r"\bbi-([a-z0-9-]+)", html):
+                self.assertTrue(name in known and f".bi-{name}::before" in style or bundles.ICONS in html, f"{url}: {name}")
+            code = self.page("/" + re.search(r'<script type="module" src="([^"]+)"', html)[1].removeprefix(root))
+            for name in scripts:
+                self.assertIn(f"'{name}': ", code)
+            for tag in re.findall(r"<img[^>]* srcset=[^>]*>", html):  # the picture itself is still there, beside its copies
+                src = re.search(r' src="([^"]+)"', tag)[1]
+                sizes = [part.split() for part in re.search(r' srcset="([^"]+)"', tag)[1].split(", ")]
+                self.assertEqual(unquote(sizes[-1][0]), unquote(src), url)
+                for address, width in sizes[:-1]:
+                    with Image.open(folder / unquote(address)) as image:
+                        self.assertEqual(f"{image.width}w", width, address)
+                self.assertNotRegex(tag, "paper-figures-full|gallery/full|talks/originals")
+
+    def test_an_icon_and_a_script_that_are_new(self):
+        from extra_utils import bundles
+        unused = next(name for name in bundles.all_icons() if name not in bundles.current()["icons"])
+        self.assertIn(bundles.ICONS, bundles.finish(f'<head></head><body><i class="bi bi-{unused}">', ""))
+        self.assertNotIn(bundles.ICONS, bundles.finish('<head></head><body><i class="bi bi-pencil">', ""))
+        self.assertIn(bundles.FORMULAS, bundles.finish("<head></head><body>$x^2$", ""))
+        before = re.search(r'all/plain.js\?v=\w+', self.page("/research/research_jets.html"))[0]
+        file = WORK / "static/js/site/scroll-top.js"
+        text = file.read_text()
+        file.write_text(text + "\nexport const extra = 1;\n")
+        try:
+            page = self.page("/research/research_jets.html")
+            self.assertNotIn(before, page)
+            self.assertIn("extra", self.page("/all/plain.js"))
+        finally:
+            file.write_text(text)
+        self.assertIn(before, self.page("/research/research_jets.html"))
 
     def test_a_database_from_before_the_undo_list_still_works(self):
         with app.app_context():
