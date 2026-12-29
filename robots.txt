@@ -29,6 +29,8 @@ Disallow: /*.mp4
 Disallow: /*.webm
 Disallow: /*.mov
 Disallow: /images/
+Disallow: /backend/
+Disallow: /README.md
 Disallow: /Smukh/
 Disallow: /docs/
 Disallow: /downloads/
