@@ -15,6 +15,7 @@ from extra_utils import movies
 
 IMAGES = {".png", ".jpg", ".jpeg", ".jfif", ".webp", ".gif"}
 PDFS = {".pdf"}
+DRAWINGS = {".svg"}
 ORIGINALS = ("research/paper-figures-full/", "images/gallery/full/", "talks/originals/")  # only for the owner, also on a public website
 
 
@@ -56,6 +57,29 @@ def check(path):
         raise MediaError(f"GitHub does not accept files above {MAX_FILE_BYTES // 1024 ** 2} MB")
     if path.suffix in IMAGES | PDFS:
         open_image(path).close()
+    if path.suffix in DRAWINGS:
+        check_drawing(path)
+
+
+def check_drawing(path):
+    """An SVG can hold programs and load things from other websites. Only a plain drawing is taken."""
+    text = path.read_text("utf-8", errors="replace")
+    if not drawing_shape(path):
+        raise MediaError("the file is damaged or is not what its name says")
+    links = re.findall(r"""(?:href|src)\s*=\s*["']\s*([^"']*)|url\(\s*["']?([^"')]*)""", text, re.I)
+    if (re.search(r"<\s*(?:[\w-]+:)?(script|foreignObject|iframe|embed|object|handler|set|animate)|\son\w+\s*=|<!ENTITY|@import|&#",
+                  text, re.I)
+            or any(not re.match(r"#|data:image/(png|jpe?g|webp);", a or b) for a, b in links)):
+        raise MediaError("this drawing holds more than a drawing (a program or something from another website)")
+
+
+def drawing_shape(path):
+    """(width over height, width) of an SVG."""
+    head = re.search(r"<svg\b[^>]*>", path.read_text("utf-8", errors="replace"))
+    box = head and re.search(r"""viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)""", head[0])
+    if not box or not float(box[2]):
+        return None
+    return round(min(3.2, max(0.5, float(box[1]) / float(box[2]))), 3), round(float(box[1]))
 
 
 def open_image(path):
@@ -107,6 +131,8 @@ def image_shape(name):
     if BROWSER and path.exists() and not path.stat().st_size:  # the picture itself is not here, see extra_utils/browser.py
         return known_shapes().get(name, (1.4, 0))
     try:
+        if path.suffix in DRAWINGS:
+            return drawing_shape(path) or (1.4, 0)
         with Image.open(path) as image:
             return round(min(3.2, max(0.5, image.width / image.height)), 3), image.width
     except OSError:
@@ -179,6 +205,11 @@ def figure(upload):
         webp(image, MEDIA_DIR / "research/paper-figures-web" / name, 1600)
         webp(image, MEDIA_DIR / "research/paper-figures-thumb" / name, 720)
     return {"path": f"paper-figures-web/{name}", "full": static_path(original, "research")}
+
+
+def diagram(upload):
+    """A drawing for the page of a project, kept as it is: an SVG is sharp at every size."""
+    return {"path": static_path(store(upload, "research/diagrams", IMAGES | DRAWINGS), "research")}
 
 
 def paper_figure(image, paper, name, kind="papers"):

@@ -130,9 +130,9 @@ def code_zip():
 
 def ratios():
     """The browser's copy of the app does not have the pictures, but has to know their shapes."""
-    from extra_utils.media import IMAGES, image_shape
+    from extra_utils.media import DRAWINGS, IMAGES, image_shape
     return {p.relative_to(MEDIA_DIR).as_posix(): image_shape(p.relative_to(MEDIA_DIR).as_posix())
-            for p in sorted(MEDIA_DIR.rglob("*")) if p.suffix.lower() in IMAGES}
+            for p in sorted(MEDIA_DIR.rglob("*")) if p.suffix.lower() in IMAGES | DRAWINGS}
 
 
 def owner_pages(app):

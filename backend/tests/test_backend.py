@@ -40,7 +40,7 @@ from PIL import Image  # noqa: E402
 
 import config  # noqa: E402
 from app import app  # noqa: E402
-from extra_utils import arxiv, publish, sealed, undo  # noqa: E402
+from extra_utils import arxiv, media, publish, sealed, undo  # noqa: E402
 from extra_utils.movies import ffmpeg, probe  # noqa: E402
 from extra_utils.sidebars import menu_of  # noqa: E402
 from extra_utils.sync import dump_data  # noqa: E402
@@ -196,6 +196,49 @@ class Backend(unittest.TestCase):
         self.post(f"/admin/research/{number}/delete")
         self.assertEqual(self.visitor.get(f"/{url}").status_code, 404)
         self.assertNotIn(url, self.page("/index.html") + self.page("/sitemap.xml"))
+
+    def test_a_project_shows_people_relevant_papers_and_a_diagram(self):
+        drawing = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><path d="M0 0h9"/></svg>'
+        self.post("/admin/research/new", title="Drawn Project", category="Thesis", diagram_file=(io.BytesIO(drawing), "Flow chart.svg"),
+                  collaborators="A. One | IIT <Bombay>\nB. Two | TIFR", diagram_caption="All steps", diagram_text="<p>Word for word.</p>",
+                  relevant="Fattahi et al. (2016) | The project | MNRAS | 1507.03643\nX (2020) | Bad link | | javascript:alert(1)")
+        project = self.admin.get(f"{API}/research/drawn-project").get_json()
+        self.assertEqual(project["diagram"], "diagrams/Flow-chart.svg")
+        page = self.page("/research/research_drawn_project.html")
+        for text in ("<b>A. One</b> <span>IIT &lt;Bombay&gt;</span>", "<b>B. Two</b>", 'href="https://arxiv.org/abs/1507.03643"', "Bad link",
+                     'src="../research/diagrams/Flow-chart.svg"', "--r:1.5", "All steps", "<p>Word for word.</p>"):
+            self.assertIn(text, page)
+        self.assertNotIn("javascript:alert", page)
+        listed = self.page("/research.html").split('id="drawn-project"')[1].split("</section>")[0]
+        self.assertTrue("A. One" in listed and "The project" in listed)
+        # Two projects made one: nobody and no paper twice, and the second diagram becomes a figure.
+        self.post("/admin/research/new", title="Other Project", category="Thesis", collaborators="B. Two | TIFR\nC. Three | MPP",
+                  relevant=project["relevant"], diagram_file=(io.BytesIO(drawing), "other.svg"), diagram_caption="Other steps")
+        both = self.admin.post(f"{API}/research/drawn-project/merge", json={"with": "other-project"}).get_json()
+        self.assertEqual(both["collaborators"], "A. One | IIT <Bombay>\nB. Two | TIFR\nC. Three | MPP")
+        self.assertEqual((both["relevant"], both["diagram"], both["diagram_caption"]), (project["relevant"], project["diagram"], "All steps"))
+        self.assertEqual([(p["src"], p["caption"]) for p in both["plots"]], [("diagrams/other.svg", "Other steps")])
+        self.admin.delete(f"{API}/research/drawn-project")
+
+    def test_a_drawing_holds_nothing_but_a_drawing(self):
+        for bad in ("<script>alert(1)</script>", '<path onload="x()"/>', '<image href="https://x.org/a.png"/>', "<foreignObject/>",
+                    '<a href="java&#115;cript:x()"/>', "<style>@import 'x'</style>", '<path style="fill:url(//x.org/a)"/>'):
+            path = MEDIA / "research/diagrams/bad.svg"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2">{bad}</svg>')
+            with self.assertRaises(media.MediaError, msg=bad):
+                media.check(path)
+        path.write_text("no drawing")
+        self.assertRaises(media.MediaError, media.check, path)
+        path.unlink()
+        for name in ("rotation-curve-workflow", "catalogue-merging"):
+            media.check(MEDIA / f"research/diagrams/{name}.svg")
+
+    def test_the_histogram_is_only_on_the_publications_page(self):
+        home, page = self.page("/index.html"), self.page("/publications.html")
+        self.assertNotIn("pub-histo", home + self.page("/js/home/index.js"))
+        self.assertIn("Cumulative citations", home)
+        self.assertIn('class="pub-histogram"', page)
 
     def test_one_change_reaches_every_page(self):
         row = next(r for r in self.admin.get("/admin/research").get_data(as_text=True).split("<tr>")
@@ -796,6 +839,7 @@ class Backend(unittest.TestCase):
         with app.app_context():
             pages = {page.url: (page.root, bundles.styles(page, False), bundles.scripts(page, False)) for page in Page.ordered()}
         known = bundles.current()["icons"]
+        self.assertIn("building", known)  # only a style file names it, by its code
         for url, (root, styles, scripts) in pages.items():
             html, folder = self.page(f"/{url}"), (WORK / "media" / url).parent
             own = [link for link in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html) if "/all/" in f"/{link}"]

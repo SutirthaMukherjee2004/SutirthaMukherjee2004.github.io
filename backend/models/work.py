@@ -4,6 +4,13 @@ from . import db
 LABELS = ["Paper", "Preprint", "Project", "Thesis", "Presentation/Talk", "Poster", "Notes"]
 
 
+def institutes(text):
+    """(names, institute) pairs of lines such as "S. Mukherjee, S. Majumdar | TIFR, Mumbai". A line without names is
+    an institute of everybody."""
+    lines = [line.rpartition("|") for line in (text or "").splitlines() if line.strip()]
+    return [(names.strip(), institute.strip()) for names, _, institute in lines]
+
+
 class Work:
     kind = db.Column(db.String(30))  # one of LABELS; empty: worked out, see `label`
     affiliations = db.Column(db.Text)  # one line per institute: "S. Mukherjee, S. Majumdar | TIFR, Mumbai"
@@ -14,9 +21,7 @@ class Work:
 
     @property
     def institutes(self):
-        """(names, institute) pairs. A line without names is an institute of everybody."""
-        lines = [line.rpartition("|") for line in (self.affiliations or "").splitlines() if line.strip()]
-        return [(names.strip(), institute.strip()) for names, _, institute in lines]
+        return institutes(self.affiliations)
 
 
 class Pictured:

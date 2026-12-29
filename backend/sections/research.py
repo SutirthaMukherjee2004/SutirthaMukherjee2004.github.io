@@ -227,6 +227,15 @@ class Research(Section):
         Field("thumb", "Card picture", "file", store=media.figure, base="research",
               help="Optional. Without it the card shows the first figures."),
         Field("auto_captions", "Write captions from the figure file names", "checkbox"),
+        Field("collaborators", "Collaborators", "textarea", joins="\n",
+              help="One line for each: name | institute. For example: Amogh Srivastav | Indian Institute of Technology Bombay"),
+        Field("relevant", "Relevant papers", "textarea", joins="\n",
+              help="Papers of others, one line for each: authors (year) | title | journal | arXiv number, DOI or link. "
+                   "Your own papers come by themselves: choose this project on their form."),
+        Field("diagram", "Diagram", "file", store=media.diagram, base="research",
+              help="Optional. An SVG stays sharp at every size; a picture works too. It stands beside the words below."),
+        Field("diagram_caption", "Caption of the diagram", "textarea"),
+        Field("diagram_text", "Words beside the diagram", "html"),
     ]
 
     def urls(self, row):
@@ -253,6 +262,11 @@ class Research(Section):
     def merged(self, row, other):
         """The text of the other project follows under its own heading, also when that text stands on its page."""
         values, lost = super().merged(row, other)
+        values["collaborators"] = join_affiliations(row.collaborators, other.collaborators)
+        values["relevant"] = join_affiliations(row.relevant, other.relevant)
+        if row.diagram and other.diagram:  # before_merge makes a figure of it
+            values.pop("diagram_caption", None)
+            lost = [(name, value) for name, value in lost if name != "Diagram"]
         added = "\n".join(text for text in (other.summary, page_text(other) and page_text(other).html) if text)
         added = f"<h3>{html.escape(other.title)}</h3>\n{added}"
         if page_text(row):  # before_merge puts it there
@@ -267,6 +281,8 @@ class Research(Section):
             work.project = row.slug
         for figure in other.figures:
             figure.caption = other.caption(figure) or None  # captions made from file names
+        if row.diagram and other.diagram and row.diagram != other.diagram:
+            other.figures.append(Figure(src=other.diagram, caption=other.diagram_caption, position=len(other.figures)))
         hand_over(row, other)
         text = page_text(row)
         if text:

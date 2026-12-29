@@ -183,7 +183,9 @@ def used_icons():
     files = [f for folder in [*folders, STATIC_DIR / "js", STATIC_DIR / "css", DATA_DIR] for f in folder.rglob("*")
              if f.suffix in (".html", ".py", ".js", ".css", ".json")]
     words = {word for f in files for word in re.findall(r"""\bbi-([a-z0-9-]+)|['"]([a-z0-9-]+)['"]""", f.read_text(encoding="utf-8"))}
-    return {word for pair in words for word in pair} & set(all_icons())
+    # A style file can also write the code of an icon: content: "\\f1dd".
+    codes = {code.lower() for f in files if f.suffix == ".css" for code in re.findall(r"""["']\\([fF][0-9a-fA-F]{3})["']""", f.read_text(encoding="utf-8"))}
+    return {word for pair in words for word in pair} & set(all_icons()) | {name for name, code in all_icons().items() if code in codes}
 
 
 def icon_css(names):

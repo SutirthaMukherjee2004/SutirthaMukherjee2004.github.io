@@ -8,6 +8,7 @@ from .page import ContentBlock, Page
 from .publication import Publication
 from .record import Record
 from .talk import Talk
+from .work import institutes
 
 
 def preview(src):
@@ -27,11 +28,17 @@ class Topic(Record):
     category = db.Column(db.String(30), nullable=False)
     summary = db.Column(db.Text, default="")
     auto_captions = db.Column(db.Boolean)
+    collaborators = db.Column(db.Text)  # one line each: "A. Srivastav | IIT Bombay"
+    relevant = db.Column(db.Text)  # papers of others, one line each: "authors (year) | title | journal | link"
+    diagram = db.Column(db.String(200))  # a drawing that stands beside its explanation
+    diagram_caption = db.Column(db.Text)
+    diagram_text = db.Column(db.Text)
     figures = db.relationship("Figure", backref="topic", order_by="Figure.position", cascade="all, delete-orphan")
 
     CATEGORIES = ["Mini-Projects", "Major-Projects", "Thesis"]
     FIELDS = {"id": "slug", **{k: k for k in ("title", "page", "thumb", "blurb", "category", "summary",
-                                              "auto_captions")}}
+                                              "auto_captions", "collaborators", "relevant", "diagram",
+                                              "diagram_caption", "diagram_text")}}
 
     def to_dict(self):
         return {**super().to_dict(), "plots": [f.to_dict() for f in self.figures]}
@@ -63,6 +70,30 @@ class Topic(Record):
         """The papers that belong to the project."""
         return Publication.ordered(project=self.slug)
 
+    @property
+    def people(self):
+        """(names, institute) of everybody it is done with."""
+        return institutes(self.collaborators)
+
+    @property
+    def relevant_papers(self):
+        found = []
+        for line in filter(str.strip, (self.relevant or "").splitlines()):
+            authors, title, place, link = ([part.strip() for part in line.split("|")] + [""] * 3)[:4]
+            if re.fullmatch(r"\d{4}\.\d{4,5}|[a-z-]+/\d{7}", link):
+                link = f"https://arxiv.org/abs/{link}"
+            elif link.startswith("10."):
+                link = f"https://doi.org/{link}"
+            found.append({"authors": authors, "title": title, "place": place,
+                          "link": link if re.match("https?://", link) else ""})
+        return found
+
+    @property
+    def drawing(self):
+        """The diagram as templates/partials/_figures.html wants it."""
+        return self.diagram and {"src": self.diagram, "large": self.diagram, "full": self.diagram,
+                                 "caption": self.diagram_caption or self.title}
+
     def paper_plots(self, paper):
         """The figures of one of its papers, without those the project shows already."""
         return [{**image, **{k: f"../{image[k]}" for k in ("src", "large")}, "full": f"../{image['large']}"}
@@ -75,7 +106,7 @@ class Topic(Record):
         """Every picture of the project, for the home page and its collage on Research."""
         images = {}
         of_papers = [image for paper in self.papers for image in self.paper_plots(paper)]
-        for image in self.plots() + of_papers + [{"src": preview(src), "large": src, "full": src, "caption": ""}
+        for image in ([self.drawing] if self.diagram else []) + self.plots() + of_papers + [{"src": preview(src), "large": src, "full": src, "caption": ""}
                                      for src in [self.thumb, *self._images_in_text()] if src]:
             full = posixpath.normpath(image["full"])
             images.setdefault(full, {**image, "full": full, "caption": image["caption"] or self.title})
