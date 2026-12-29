@@ -36,12 +36,13 @@ from PIL import Image  # noqa: E402
 
 import config  # noqa: E402
 from app import app  # noqa: E402
-from extra_utils import arxiv, publish, sealed  # noqa: E402
+from extra_utils import arxiv, publish, sealed, undo  # noqa: E402
 from extra_utils.movies import ffmpeg, probe  # noqa: E402
 from extra_utils.sidebars import menu_of  # noqa: E402
 from extra_utils.sync import dump_data  # noqa: E402
 from freeze import freeze  # noqa: E402
-from models import Publication  # noqa: E402
+from models import Publication, Setting, db  # noqa: E402
+from sections import SECTIONS  # noqa: E402
 
 assert config.BASE_DIR == WORK, "the tests must never touch the real data"
 MEDIA = WORK / "media"
@@ -743,6 +744,79 @@ class Backend(unittest.TestCase):
         self.assertEqual(len(set(re.findall(r"[Ll]ast updated:? [\w ]+", page))), 1)
         movies = self.admin.get("/teaching/movies/index.html").get_data(as_text=True)
         self.assertNotIn("Hoffmann", movies)  # captions name the movie only
+
+    def test_merged_and_deleted_things_come_back_one_by_one(self):
+        def state():
+            return {name: data for name, data in undo.read_all().items() if name != "site.json"}
+
+        def lists(name):
+            return self.admin.get(f"{API}/{name}").get_json()
+
+        start = state()
+        one, two = lists("publications")[0], lists("publications")[3]
+        self.assertEqual(self.admin.post(f"{API}/publications/{one['id']}/merge", json={"with": two["id"]}).status_code, 200)
+        self.assertEqual(len(lists("publications")), len(start["publications.json"]) - 1)
+        self.assertIn("owner-split", self.admin.get("/publications.html").get_data(as_text=True))
+        plots = [f for f in lists("figures")][:3]  # then three plots at once, an edit, and a project
+        self.post("/admin/figures/delete", ids=[p["id"] for p in plots], scope=plots[0]["topic_id"])
+        self.assertEqual(self.admin.put(f"{API}/publications/{one['id']}", json={"year": "1999"}).status_code, 200)
+        self.assertEqual(self.admin.put(f"{API}/publications/{lists('publications')[2]['id']}", json={"venue": "Kept"}).status_code, 200)
+        project = lists("research")[-2]
+        self.assertEqual(self.admin.delete(f"{API}/research/{project['id']}").status_code, 204)
+        self.assertEqual(self.admin.get(f"/research/{project['page']}").status_code, 404)
+
+        done = lists("undo")
+        self.assertEqual([e["kind"] for e in done[:3]], ["delete", "delete", "merge"])
+        self.assertIn("3 × figure", done[1]["name"])
+        self.assertNotIn("change", done[0])
+        for entry in (done[2], done[0], done[1]):  # not in the order in which they were made
+            self.assertEqual(self.admin.post(f"{API}/undo/{entry['id']}").status_code, 200)
+        self.assertEqual(self.admin.post(f"{API}/undo/{done[0]['id']}").status_code, 404)
+        self.assertEqual(self.admin.get(f"/research/{project['page']}").status_code, 200)
+        now = state()
+        papers = {p["id"]: p for p in now["publications.json"]}
+        self.assertEqual(papers[one["id"]].pop("year"), "1999")  # what was edited since stays
+        self.assertEqual([p["id"] for p in now["publications.json"]], [p["id"] for p in start["publications.json"]])
+        edited = next(p for p in now["publications.json"] if p.get("venue") == "Kept")
+        for before in start["publications.json"]:
+            if before["id"] == one["id"]:
+                before.pop("year")
+            if before["id"] == edited["id"]:
+                before["venue"] = "Kept"
+        for name in start:
+            self.assertEqual(now[name], start[name], name)
+        self.assertNotIn("owner-split", self.admin.get("/publications.html").get_data(as_text=True))
+
+    def test_a_database_from_before_the_undo_list_still_works(self):
+        with app.app_context():
+            Setting.query.filter_by(key="undo").delete()
+            db.session.commit()
+        for url in ("/index.html", "/publications.html", "/admin/undo", "/admin/backups"):
+            self.assertEqual(self.admin.get(url).status_code, 200, url)
+        self.assertEqual(self.admin.get(f"{API}/undo").get_json(), [])
+        plots = self.api("figures")
+        self.assertEqual(self.admin.delete(f"{API}/figures/{plots[0]['id']}").status_code, 204)
+        entry = self.admin.get(f"{API}/undo").get_json()[0]
+        self.assertEqual(self.admin.post(f"{API}/undo/{entry['id']}").status_code, 200)
+        self.assertEqual(self.api("figures"), plots)
+
+    def test_every_kind_of_merge_can_be_taken_apart(self):
+        for section in SECTIONS.values():
+            with app.app_context():
+                pair = next(((row.id, others[0].id) for row in section.model.query.all() if (others := section.partners(row))), None)
+            if not pair:
+                continue
+            before = undo.read_all()
+            self.post(f"/admin/{section.key}/{pair[0]}/merge", **{"with": pair[1]})
+            entry = json.loads((config.DATA_DIR / "undo.json").read_text())[0]
+            self.assertNotEqual(undo.read_all(), before, section.key)
+            self.post(f"/admin/undo/{entry['id']}")
+            after = undo.read_all()
+            for name in before:
+                if name != "site.json":
+                    self.assertEqual(after[name], before[name], f"{section.key}: {name}")
+        self.assertNotEqual(self.visitor.get("/admin/undo").status_code, 200)
+        self.assertEqual(self.visitor.get(f"{API}/undo").status_code, 401)
 
 
 if __name__ == "__main__":

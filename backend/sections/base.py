@@ -180,6 +180,12 @@ class Section:
         filters = {self.scope: getattr(row, self.scope)} if self.scope else {}
         return [other for other in self.rows(**filters) if other is not row]
 
+    def mark(self, row):
+        """Finds a merged row again when its number has changed."""
+        column = next((c for c in ("slug", "src", "href", "title", "name", "key", "label", "text")
+                      if c in self.model.__table__.columns), None)
+        return column and f"{self.key}|{column}|{getattr(row, column)}"
+
     def name(self, row):
         """How a list of choices calls a row."""
         return " · ".join(str(value) for value in (self.value(row, name) for name in self.columns[:2]) if value)

@@ -1,4 +1,5 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from markupsafe import Markup
 
 from config import BROWSER, PAGES_REPOSITORY
 from extra_utils.arxiv import ARXIV_ID, ArxivError, add_paper, complete, find_papers, inspire_records, refresh
@@ -8,7 +9,7 @@ from extra_utils.publish import PublishError, publish_site, publish_soon, publis
 from extra_utils.media import MediaError, plain_image
 from extra_utils.pull import pull
 from extra_utils.stats import publication_stats
-from extra_utils.sync import load_data, save
+from extra_utils.sync import bring_back, load_data, save
 from models import ContentBlock, GalleryItem, Page, Publication, Setting, Topic, db
 from sections import GROUPS, SECTIONS
 from sections.base import ValidationError
@@ -16,6 +17,7 @@ from sections.base import ValidationError
 from .auth import local_path, role_required
 
 admin = Blueprint("admin", __name__, url_prefix="/admin")
+PICTURES = {"figures": "/research/", "paper-figures": "/", "talk-figures": "/", "artworks": "/"}  # lists that show them
 
 
 def get_section(key):
@@ -32,6 +34,16 @@ def index():
 @role_required("admin")
 def saved():
     return render_template("admin/saved.html")
+
+
+def plain(text):
+    return Markup(text).striptags()[:160]
+
+
+def tell(text):
+    """Buttons on the page itself (js/tools/undo.js) show their own message."""
+    if not request.args.get("quiet"):
+        flash(text, "success")
 
 
 def finish(url):
@@ -52,7 +64,7 @@ def items(key):
     except ValidationError:
         abort(404)
     return render_template("admin/items.html", section=section, rows=section.rows(**filters), scopes=scopes,
-                           scope=scope)
+                           scope=scope, pictures=PICTURES.get(key))
 
 
 # Two routes, because one function handles both create and edit.
@@ -103,9 +115,10 @@ def merge_item(key, item_id):
     if chosen and request.method == "POST":
         urls = {*section.urls(row), *section.urls(chosen)}
         try:
+            names = f"{plain(section.name(chosen))} → {plain(section.name(row))}"
             section.merge(row, chosen)
-            save(*urls)
-            flash("Merged. More > Undo brings both back", "success")
+            save(*urls, change=("merge", names, section.mark(row)))
+            flash("Merged. Take it apart again with the button on it, or under More > Undo", "success")
             return finish(url_for("admin.items", key=key, scope=getattr(row, section.scope) if section.scope else None))
         except ValidationError as error:
             db.session.rollback()
@@ -139,8 +152,8 @@ def merge_heading(number):
     chosen = request.values.get("with", type=int)
     if request.method == "POST" and chosen is not None and chosen < len(names) and chosen != number:
         GalleryItem.merge_groups(number, chosen)
-        save("teaching/movies/index.html")
-        flash("Merged. More > Undo brings both back", "success")
+        save("teaching/movies/index.html", change=("merge", f"{names[chosen]} → {names[number]}"))
+        flash("Merged. More > Undo takes them apart again", "success")
         return finish(url_for("admin.items", key="gallery-items", scope="animation"))
     rows = [{"id": i, "name": name} for i, name in enumerate(names)]
     return render_template("admin/merge.html", name=lambda row: row["name"], what="heading", row=rows[number], lost=[],
@@ -164,10 +177,10 @@ def delete_item(key, item_id):
     section = get_section(key)
     row = db.get_or_404(section.model, item_id)
     scope = getattr(row, section.scope) if section.scope else None
-    urls = section.urls(row)
+    urls, name = section.urls(row), plain(section.name(row))
     section.delete(row)
-    save(*urls)
-    flash(f"{section.singular} removed", "success")
+    save(*urls, change=("delete", f"{section.singular}: {name}"))
+    tell(f"{section.singular} removed. More > Undo brings it back")
     return finish(url_for("admin.items", key=key, scope=scope))
 
 
@@ -337,7 +350,46 @@ def backups():
         save()
         flash("Restored. The state before this is in the list too.", "success")
         return redirect(url_for("admin.backups"))
-    return render_template("admin/backups.html", backups=list_backups())
+    return render_template("admin/backups.html", backups=list_backups(), entries=Setting.undo_list())
+
+
+@admin.route("/undo")
+@role_required("admin")
+def undo_newest():
+    """What was merged or deleted last."""
+    return {k: v for k, v in (Setting.undo_list() or [{}])[0].items() if k != "change"}
+
+
+@admin.route("/undo/<entry_id>", methods=["POST"])
+@role_required("admin")
+def undo_one(entry_id):
+    done = bring_back(entry_id)
+    if not done:
+        abort(404)
+    entry, kept = done
+    tell(("Taken apart: " if entry["kind"] == "merge" else "Back again: ") + entry["name"]
+         + (". You had edited some of it since then; that stays as you wrote it" if kept else ""))
+    return finish(url_for("admin.backups"))
+
+
+@admin.route("/<key>/delete", methods=["POST"])
+@role_required("admin")
+def delete_many(key):
+    """The ticked rows of a list, for example ten plots at once."""
+    section, urls, names = get_section(key), set(), []
+    scope = request.form.get("scope")
+    for item_id in request.form.getlist("ids", type=int):
+        row = db.session.get(section.model, item_id)
+        if row:
+            urls.update(section.urls(row))
+            names.append(plain(section.name(row)))
+            section.delete(row)
+            db.session.flush()
+    if names:
+        many = f"{len(names)} × {section.singular.lower()}" if len(names) > 1 else section.singular
+        save(*urls, change=("delete", f"{many}: {', '.join(names)}"[:200]))
+        flash(f"Removed: {many}. More > Undo brings back", "success")
+    return redirect(url_for("admin.items", key=key, scope=scope or None))
 
 
 @admin.route("/publish", methods=["GET", "POST"])

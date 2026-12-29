@@ -9,6 +9,7 @@ import json
 from datetime import date
 
 from config import BASE_DIR, DATA_DIR
+from extra_utils import undo
 from extra_utils.backup import make_backup
 from extra_utils.publish import publish_soon
 from extra_utils.settings import DEFAULTS
@@ -27,7 +28,7 @@ LIST_FILES = {"pages": Page, "experience": Experience, "news": NewsItem, "notes"
 WORK_FILES = {"publications": (Publication, PublicationFigure), "talks": (Talk, TalkFigure)}
 GALLERY_SETTINGS = ["processing_repo", "github_media_api"]
 PROFILE_SETTINGS = ["name", "tagline", "photo", "institute"]
-OTHER_SETTINGS = GALLERY_SETTINGS + PROFILE_SETTINGS + ["astro_minor_courses", "data_hash"]
+OTHER_SETTINGS = GALLERY_SETTINGS + PROFILE_SETTINGS + ["astro_minor_courses", "data_hash", "undo"]
 
 
 def _read(name):
@@ -74,7 +75,8 @@ def load_data():
 
     gallery, profile, links = _read("gallery"), _read("profile"), _read("journey/links")
     settings = {**DEFAULTS, **_read("site"), **{k: gallery[k] for k in GALLERY_SETTINGS},
-                **{k: profile[k] for k in PROFILE_SETTINGS}, "astro_minor_courses": links["astro_minor_courses"]}
+                **{k: profile[k] for k in PROFILE_SETTINGS}, "astro_minor_courses": links["astro_minor_courses"],
+                "undo": _read("undo") if (DATA_DIR / "undo.json").exists() else []}
     db.session.add_all(Setting(key=k, value=v, position=i) for i, (k, v) in enumerate(settings.items()))
 
     for name, model in LIST_FILES.items():
@@ -161,6 +163,7 @@ def dump_data():
                              "prerequisites": _rows(GraphLink, "prerequisites"),
                              "astro_minor_courses": settings["astro_minor_courses"]})
     _write("gallery", gallery_dict())
+    _write("undo", settings.get("undo") or [])
     _write("private", [g.to_dict() for g in GalleryItem.ordered(kind="private")])
     for lang in Translation.languages():
         _write(f"translations/{lang}", Translation.for_language(lang))
@@ -186,11 +189,12 @@ def gallery_dict():
             "animations": [g.to_dict() for g in GalleryItem.ordered(kind="animation")]}
 
 
-def save(*urls):
+def save(*urls, change=None):
     """Commit a change made through the admin or the API, and mirror it to data/.
 
     `urls` are the pages it shows on; their sitemap dates are set to today.
     With automatic publishing on, the live site follows a few seconds later.
+    `change` is (kind, name, on) of a merge or a deletion, so that extra_utils/undo.py can take it back.
     """
     today, sitemap = date.today().isoformat(), Setting.get("sitemap")
     paths = {"" if url == "index.html" else url for url in urls}
@@ -200,7 +204,10 @@ def save(*urls):
     one_order()
     db.session.commit()
     make_backup()  # data/ still holds the state before this change
+    before = undo.read_all() if change else None
     dump_data()
+    if change and (entry := undo.record(before, *change)):
+        _undo_list([entry, *Setting.undo_list()][:undo.KEEP])
     db.session.get(Setting, "data_hash").value = _data_hash()
     db.session.commit()
     publish_soon()
@@ -221,3 +228,26 @@ def sync():
     stored = db.session.get(Setting, "data_hash")
     if stored is None or stored.value != _data_hash():
         load_data()
+
+
+def _undo_list(entries):
+    row = db.session.get(Setting, "undo")
+    if row is None:
+        row = Setting(key="undo", position=0)
+        db.session.add(row)
+    row.value = entries
+    _write("undo", entries)
+
+
+def bring_back(entry_id):
+    """Take one merge or deletion back. Returns (its entry, what was edited since then and stays), or None."""
+    entries = Setting.undo_list()
+    entry = next((e for e in entries if e["id"] == entry_id), None)
+    if not entry:
+        return None
+    make_backup()
+    kept = undo.write_back(entry)
+    load_data()
+    _undo_list([e for e in Setting.undo_list() if e["id"] != entry_id])
+    save()
+    return entry, kept

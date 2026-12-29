@@ -11,6 +11,7 @@ form freeze.py writes to disk, so GitHub Pages can answer the same GET requests.
     DELETE /api/v1/publications/<id>     delete
     PUT    /api/v1/publications/order    {"ids": ["one", "two"]} puts these into this order; works for every list
     POST   /api/v1/publications/<id>/merge  {"with": "two"} puts the other one into this one; works for every list
+    GET    /api/v1/undo                  what was merged or deleted (admin); POST /api/v1/undo/<id> takes one back
     GET    /api/v1/settings              name, photo, notes ... of the whole website (admin); PUT changes them
     GET    /api/v1/arxiv                 the owner's papers on arXiv (admin)
     POST   /api/v1/arxiv                 {"id": "2612.02490"} adds one with its coauthors and figures
@@ -19,6 +20,7 @@ from functools import wraps
 
 from flask import Blueprint, request
 from flask_restful import Api, Resource, abort
+from markupsafe import Markup
 from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 
 from config import API_PREFIX
@@ -28,8 +30,8 @@ from extra_utils.accounts import authenticate
 from extra_utils.media import is_original
 from extra_utils.pull import pull
 from extra_utils.stats import publication_stats
-from extra_utils.sync import gallery_dict, profile_dict, save
-from models import ContentBlock, GalleryItem, NavItem, Page, Publication, Talk, Topic, Translation, db
+from extra_utils.sync import bring_back, gallery_dict, profile_dict, save
+from models import ContentBlock, GalleryItem, NavItem, Page, Publication, Setting, Talk, Topic, Translation, db
 from sections import SECTIONS
 from sections.base import ValidationError
 
@@ -127,9 +129,9 @@ class SectionItem(Resource):
     @admin_required
     def delete(self, item_id):
         row = find_row(self.section, item_id)
-        urls = self.section.urls(row)
+        urls, name = self.section.urls(row), Markup(self.section.name(row)).striptags()[:160]
         self.section.delete(row)
-        save(*urls)
+        save(*urls, change=("delete", f"{self.section.singular}: {name}"))
         return "", 204
 
 
@@ -161,13 +163,29 @@ class SectionMerge(Resource):
     def post(self, item_id):
         row, other = find_row(self.section, item_id), find_row(self.section, str(json_body().get("with", "")))
         urls = {*self.section.urls(row), *self.section.urls(other)}
+        names = " → ".join(Markup(self.section.name(one)).striptags()[:160] for one in (other, row))
         try:
             self.section.merge(row, other)
         except ValidationError as error:
             db.session.rollback()
             abort(400, message=str(error))
-        save(*urls)
+        save(*urls, change=("merge", names, self.section.mark(row)))
         return self.section.public(row)
+
+
+class Undo(Resource):
+    """What was merged or deleted, newest first; POST /undo/<id> takes one of them back."""
+
+    @admin_required
+    def get(self, entry_id=None):
+        return [{k: v for k, v in entry.items() if k != "change"} for entry in Setting.undo_list()]
+
+    @admin_required
+    def post(self, entry_id=None):
+        done = bring_back(entry_id)
+        if not done:
+            abort(404, message="Nothing to take back here")
+        return {"name": done[0]["name"], "kept": done[1]}
 
 
 class Settings(Resource):
@@ -301,6 +319,8 @@ for section in SECTIONS.values():
     register(SectionMerge, f"{section.key}/<item_id>/merge", f"{section.key}_merge", section)
     register(SectionItem, f"{section.key}/<item_id>", f"{section.key}_item", section)
 register(Arxiv, "arxiv", "arxiv")
+register(Undo, "undo", "undo")
+register(Undo, "undo/<entry_id>", "undo_one")
 register(Settings, "settings", "settings")
 register(MovieHeadings, "movie-headings", "movie-headings")
 register(Content, "content/<key>", "content")

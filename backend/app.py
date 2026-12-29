@@ -29,7 +29,7 @@ from extra_utils.security import policy, protect
 from extra_utils.settings import own_photos
 from extra_utils.sidebars import page_sidebar
 from extra_utils.sync import sync
-from sections import GROUPS
+from sections import GROUPS, taken_apart
 
 app = Flask(__name__, static_folder=None, instance_path=str(INSTANCE_DIR))
 INSTANCE_DIR.mkdir(exist_ok=True)
@@ -50,7 +50,8 @@ if HOSTED:
 app.jinja_env.trim_blocks = True
 app.jinja_env.lstrip_blocks = True
 app.jinja_env.globals.update(module_graph=module_graph, page_sidebar=page_sidebar, image_ratio=image_ratio,
-                             collage_size=collage_size, movie_pieces=movie_pieces, icon=icon, policy=policy, for_visitors=for_visitors)
+                             collage_size=collage_size, movie_pieces=movie_pieces, icon=icon, policy=policy, for_visitors=for_visitors,
+                             taken_apart=taken_apart)
 db.init_app(app)
 app.after_request(protect)
 

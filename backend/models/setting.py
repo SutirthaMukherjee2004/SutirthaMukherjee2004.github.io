@@ -15,4 +15,11 @@ class Setting(db.Model):
 
     @staticmethod
     def get(key):
+        """An unknown key is an error, so that a missing "private" can never open the site."""
         return db.session.get(Setting, key).value
+
+    @staticmethod
+    def undo_list():
+        """Merges and deletions that can be taken back; a database from before this list has no row for it."""
+        row = db.session.get(Setting, "undo")
+        return (row.value if row else None) or []
